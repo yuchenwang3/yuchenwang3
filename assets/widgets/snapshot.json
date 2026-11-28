@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-11-28",
   "calendar": {
     "totalContributions": 651,
     "weeks": [
@@ -1691,6 +1691,10 @@
           },
           {
             "date": "2026-11-27",
+            "contributionCount": 0
+          },
+          {
+            "date": "2026-11-28",
             "contributionCount": 0
           }
         ]
