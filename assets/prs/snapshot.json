@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-12-01",
   "pull_requests": [
     {
       "repo": "harbor-framework/terminal-bench-science",
@@ -23,8 +23,8 @@
       "additions": 31780,
       "deletions": 0,
       "files": 186,
-      "updated": "2026-11-27T04:46:57Z",
-      "head": "36bab05d147ae1c6a50a7450a405e29bdccaf961",
+      "updated": "2026-12-01T03:39:55Z",
+      "head": "0811235bafad4d7593c11a35ff69c1e75a72ef4a",
       "role": "author",
       "credit_url": null,
       "state": "open"
@@ -37,8 +37,8 @@
       "additions": 27850,
       "deletions": 0,
       "files": 354,
-      "updated": "2026-11-20T19:29:30Z",
-      "head": "16c4b24db979577c82c5637d5cf0b5c3c983fdfe",
+      "updated": "2026-11-30T20:08:12Z",
+      "head": "1f9b7516f6b04b3959bf31b43857fec03b3ba6c5",
       "role": "author",
       "credit_url": null,
       "state": "open"
