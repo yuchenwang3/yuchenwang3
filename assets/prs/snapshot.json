@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "pull_requests": [
     {
       "repo": "harbor-framework/terminal-bench-science",
@@ -20,11 +20,11 @@
       "number": 2843,
       "title": "[TASK: Astronomy] Global asteroseismic parameters of red giants from Kepler photometry",
       "url": "https://github.com/harbor-framework/terminal-bench-science/pull/2843",
-      "additions": 31780,
+      "additions": 31848,
       "deletions": 0,
-      "files": 186,
-      "updated": "2026-12-01T03:39:55Z",
-      "head": "0811235bafad4d7593c11a35ff69c1e75a72ef4a",
+      "files": 187,
+      "updated": "2026-12-01T23:52:44Z",
+      "head": "04aacc1400c145820360da95553c6deda0c25dac",
       "role": "author",
       "credit_url": null,
       "state": "open"
@@ -37,7 +37,7 @@
       "additions": 27850,
       "deletions": 0,
       "files": 354,
-      "updated": "2026-11-30T20:08:12Z",
+      "updated": "2026-12-02T09:15:22Z",
       "head": "1f9b7516f6b04b3959bf31b43857fec03b3ba6c5",
       "role": "author",
       "credit_url": null,
@@ -51,7 +51,7 @@
       "additions": 84463,
       "deletions": 0,
       "files": 97,
-      "updated": "2026-11-23T04:33:34Z",
+      "updated": "2026-12-02T06:01:04Z",
       "head": "4380ad6700f5b19bc8325f7b06cb9c347a84d864",
       "role": "author",
       "credit_url": null,
@@ -163,11 +163,11 @@
       "additions": 183,
       "deletions": 1,
       "files": 2,
-      "updated": "2026-11-26T04:25:15Z",
+      "updated": "2026-12-02T12:22:02Z",
       "head": "20b164d707ab5e9a80f0d85e501a31c5c038e0e8",
       "role": "author",
       "credit_url": null,
-      "state": "open"
+      "state": "merged"
     },
     {
       "repo": "NVIDIA/Megatron-LM",
@@ -230,11 +230,11 @@
       "number": 4176,
       "title": "refactor(workers)!: unify worker class selection through config",
       "url": "https://github.com/NVIDIA-NeMo/RL/pull/4176",
-      "additions": 519,
-      "deletions": 137,
+      "additions": 508,
+      "deletions": 136,
       "files": 22,
-      "updated": "2026-11-28T22:23:03Z",
-      "head": "98c4eff00d29d3acae25a780e5aeec298fbf36e1",
+      "updated": "2026-12-02T06:13:18Z",
+      "head": "d9cf2a32afada757f87d1604bce8e6c92870c52f",
       "role": "author",
       "credit_url": null,
       "state": "open"
