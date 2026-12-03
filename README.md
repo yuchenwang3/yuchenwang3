@@ -40,7 +40,7 @@ Merged: [NeMo RL #4193](https://github.com/NVIDIA-NeMo/RL/pull/4193) renders eva
 </ul>
 
 <details>
-<summary>Full PR list · <strong>15 merged</strong> · <strong>1 adopted solution</strong> · <strong>23 open</strong> · 18 projects</summary>
+<summary>Full PR list · <strong>16 merged</strong> · <strong>1 adopted solution</strong> · <strong>22 open</strong> · 18 projects</summary>
 
 <table>
 <tr>
@@ -49,7 +49,7 @@ Merged: [NeMo RL #4193](https://github.com/NVIDIA-NeMo/RL/pull/4193) renders eva
 </tr>
 <tr>
 <td width="28%" valign="top"><a href="https://github.com/NVIDIA-NeMo/RL"><strong>NeMo RL</strong></a><br><sub><code>NVIDIA-NeMo</code></sub></td>
-<td width="72%"><p><a href="https://github.com/NVIDIA-NeMo/RL/pull/4193"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/prs/status/NVIDIA-NeMo-RL-4193-dark.svg"><img height="26" src="./assets/prs/status/NVIDIA-NeMo-RL-4193-light.svg" alt="#4193 · merged"></picture></a> Render evaluation prompts as one complete conversation, so scored text and token IDs come from the same prompt</p><p><a href="https://github.com/NVIDIA-NeMo/RL/pull/4176"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/prs/status/NVIDIA-NeMo-RL-4176-dark.svg"><img height="26" src="./assets/prs/status/NVIDIA-NeMo-RL-4176-light.svg" alt="#4176 · open"></picture></a> Unify worker selection through configuration</p><p><a href="https://github.com/NVIDIA-NeMo/RL/pull/3943"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/prs/status/NVIDIA-NeMo-RL-3943-dark.svg"><img height="26" src="./assets/prs/status/NVIDIA-NeMo-RL-3943-light.svg" alt="#3943 · open"></picture></a> Bypass driver tensor materialization in distillation; 4.4–5.3× faster transfers in a controlled Ray benchmark</p></td>
+<td width="72%"><p><a href="https://github.com/NVIDIA-NeMo/RL/pull/4193"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/prs/status/NVIDIA-NeMo-RL-4193-dark.svg"><img height="26" src="./assets/prs/status/NVIDIA-NeMo-RL-4193-light.svg" alt="#4193 · merged"></picture></a> Render evaluation prompts as one complete conversation, so scored text and token IDs come from the same prompt</p><p><a href="https://github.com/NVIDIA-NeMo/RL/pull/4176"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/prs/status/NVIDIA-NeMo-RL-4176-dark.svg"><img height="26" src="./assets/prs/status/NVIDIA-NeMo-RL-4176-light.svg" alt="#4176 · merged"></picture></a> Unify worker selection through configuration</p><p><a href="https://github.com/NVIDIA-NeMo/RL/pull/3943"><picture><source media="(prefers-color-scheme: dark)" srcset="./assets/prs/status/NVIDIA-NeMo-RL-3943-dark.svg"><img height="26" src="./assets/prs/status/NVIDIA-NeMo-RL-3943-light.svg" alt="#3943 · open"></picture></a> Bypass driver tensor materialization in distillation; 4.4–5.3× faster transfers in a controlled Ray benchmark</p></td>
 </tr>
 <tr>
 <td width="28%" valign="top"><a href="https://github.com/NVIDIA-NeMo/Gym"><strong>NeMo Gym</strong></a><br><sub><code>NVIDIA-NeMo</code></sub></td>

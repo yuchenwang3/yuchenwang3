@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "pull_requests": [
     {
       "repo": "harbor-framework/terminal-bench-science",
@@ -9,7 +9,7 @@
       "additions": 48172,
       "deletions": 0,
       "files": 231,
-      "updated": "2026-11-18T09:21:20Z",
+      "updated": "2026-12-03T03:28:36Z",
       "head": "291ee616dfe9f42e38ef51e27179c95beab09887",
       "role": "author",
       "credit_url": null,
@@ -37,7 +37,7 @@
       "additions": 27850,
       "deletions": 0,
       "files": 354,
-      "updated": "2026-12-02T09:15:22Z",
+      "updated": "2026-12-03T05:24:36Z",
       "head": "1f9b7516f6b04b3959bf31b43857fec03b3ba6c5",
       "role": "author",
       "credit_url": null,
@@ -51,7 +51,7 @@
       "additions": 84463,
       "deletions": 0,
       "files": 97,
-      "updated": "2026-12-02T06:01:04Z",
+      "updated": "2026-12-02T22:05:45Z",
       "head": "4380ad6700f5b19bc8325f7b06cb9c347a84d864",
       "role": "author",
       "credit_url": null,
@@ -163,7 +163,7 @@
       "additions": 183,
       "deletions": 1,
       "files": 2,
-      "updated": "2026-12-02T12:22:02Z",
+      "updated": "2026-12-02T16:22:34Z",
       "head": "20b164d707ab5e9a80f0d85e501a31c5c038e0e8",
       "role": "author",
       "credit_url": null,
@@ -233,11 +233,11 @@
       "additions": 508,
       "deletions": 136,
       "files": 22,
-      "updated": "2026-12-02T06:13:18Z",
+      "updated": "2026-12-03T10:31:59Z",
       "head": "d9cf2a32afada757f87d1604bce8e6c92870c52f",
       "role": "author",
       "credit_url": null,
-      "state": "open"
+      "state": "merged"
     },
     {
       "repo": "sgl-project/sglang",
