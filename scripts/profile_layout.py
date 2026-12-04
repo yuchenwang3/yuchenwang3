@@ -54,9 +54,10 @@ def evaluation_section():
     return f'''
 ### Agent evaluation
 
-Four [Terminal-Bench-Science]({base}) research tasks in review:
+Five [Terminal-Bench-Science]({base}) research tasks in review:
 [voice perturbation]({base}/pull/2841) · [red-giant asteroseismology]({base}/pull/2843) ·
-[GNSS station velocities]({base}/pull/2864) · [cortical layers]({base}/pull/2866).
+[GNSS station velocities]({base}/pull/2864) · [cortical layers]({base}/pull/2866) ·
+[palaeomagnetic directions]({base}/pull/3140).
 Each grades a submitted program on withheld data, with opposing pass gates calibrated against reference and ablated baselines.
 Merged: [NeMo RL #4193](https://github.com/NVIDIA-NeMo/RL/pull/4193) renders evaluation prompts as one complete conversation, so scored text and token IDs come from the same prompt.
 '''
@@ -98,6 +99,7 @@ PROJECTS = [
 ]
 
 PR_LABELS = {
+    ("harbor-framework/terminal-bench-science", 3140): "Task: palaeomagnetic remanence directions, graded on 45 withheld sites",
     ("harbor-framework/terminal-bench-science", 2841): "Task: voice perturbation analysis, graded on 136 withheld recordings",
     ("harbor-framework/terminal-bench-science", 2843): "Task: red-giant asteroseismology, graded on 70 withheld light curves",
     ("harbor-framework/terminal-bench-science", 2864): "Task: GNSS station velocities with paired accuracy and uncertainty gates",
@@ -111,6 +113,7 @@ PR_LABELS = {
     ("NVIDIA-NeMo/Megatron-Bridge", 6312): "Make HF/Megatron comparison failures return a nonzero exit status",
     ("NVIDIA/Megatron-LM", 7864): "Preserve native Adam step counters across checkpoint restoration",
     ("NVIDIA/Megatron-LM", 7881): "Reuse packed chunkwise CP metadata across GDN and KDA layers",
+    ("vllm-project/vllm", 68261): "Clamp non-finite prompt and output logprobs across serving endpoints to prevent JSON serialization failures",
     ("vllm-project/vllm", 58219): "Clarify Qwen3 parser boundary tokens in custom grammars",
     ("THUDM/slime", 2412): "Score fan-out rollout samples as a flat group",
     ("vllm-project/vllm", 54699): "Remove full-weight copies during MoE loading; conversion peak 7.88 → 3.94 GiB in the exact-shape TP2 benchmark",

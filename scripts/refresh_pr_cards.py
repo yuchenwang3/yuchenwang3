@@ -10,6 +10,7 @@ from status_badges import badge_stem, render_status
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SELECTED = [
+    ("harbor-framework/terminal-bench-science", 3140),
     ("harbor-framework/terminal-bench-science", 2841),
     ("harbor-framework/terminal-bench-science", 2843),
     ("harbor-framework/terminal-bench-science", 2864),
@@ -23,6 +24,7 @@ SELECTED = [
     ("NVIDIA-NeMo/Megatron-Bridge", 6312),
     ("NVIDIA/Megatron-LM", 7864),
     ("NVIDIA/Megatron-LM", 7881),
+    ("vllm-project/vllm", 68261),
     ("vllm-project/vllm", 58219),
     ("THUDM/slime", 2412),
     ("NVIDIA-NeMo/RL", 4193),

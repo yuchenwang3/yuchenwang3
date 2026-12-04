@@ -1,6 +1,20 @@
 {
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "pull_requests": [
+    {
+      "repo": "harbor-framework/terminal-bench-science",
+      "number": 3140,
+      "title": "[TASK: Palaeomagnetism] Characteristic remanence directions from stepwise demagnetization data",
+      "url": "https://github.com/harbor-framework/terminal-bench-science/pull/3140",
+      "additions": 6662,
+      "deletions": 0,
+      "files": 155,
+      "updated": "2026-12-03T05:55:05Z",
+      "head": "3533c814014b5ef08dc557fc87491b9e477d59f0",
+      "role": "author",
+      "credit_url": null,
+      "state": "open"
+    },
     {
       "repo": "harbor-framework/terminal-bench-science",
       "number": 2841,
@@ -23,7 +37,7 @@
       "additions": 31848,
       "deletions": 0,
       "files": 187,
-      "updated": "2026-12-01T23:52:44Z",
+      "updated": "2026-12-04T05:35:04Z",
       "head": "04aacc1400c145820360da95553c6deda0c25dac",
       "role": "author",
       "credit_url": null,
@@ -34,11 +48,11 @@
       "number": 2864,
       "title": "[TASK: Geodesy] Secular GNSS station velocities with honest uncertainties and an event catalogue",
       "url": "https://github.com/harbor-framework/terminal-bench-science/pull/2864",
-      "additions": 27850,
+      "additions": 29297,
       "deletions": 0,
-      "files": 354,
-      "updated": "2026-12-03T05:24:36Z",
-      "head": "1f9b7516f6b04b3959bf31b43857fec03b3ba6c5",
+      "files": 370,
+      "updated": "2026-12-04T20:09:49Z",
+      "head": "123feaa2d41f47ecfecf1e12154d84715f8df9bc",
       "role": "author",
       "credit_url": null,
       "state": "open"
@@ -179,6 +193,20 @@
       "files": 6,
       "updated": "2026-11-19T20:44:14Z",
       "head": "18291ff1062506adbd1b9898f3a899c8344c4a62",
+      "role": "author",
+      "credit_url": null,
+      "state": "open"
+    },
+    {
+      "repo": "vllm-project/vllm",
+      "number": 68261,
+      "title": "[Bugfix][Frontend] Clamp non-finite logprobs across OpenAI and scale-out serving",
+      "url": "https://github.com/vllm-project/vllm/pull/68261",
+      "additions": 157,
+      "deletions": 26,
+      "files": 7,
+      "updated": "2026-11-26T18:18:00Z",
+      "head": "cb15daddd6d389cba4d1a2bb321ad2c6934d4dde",
       "role": "author",
       "credit_url": null,
       "state": "open"
