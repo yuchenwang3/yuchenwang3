@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "pull_requests": [
     {
       "repo": "harbor-framework/terminal-bench-science",
@@ -48,11 +48,11 @@
       "number": 2864,
       "title": "[TASK: Geodesy] Secular GNSS station velocities with honest uncertainties and an event catalogue",
       "url": "https://github.com/harbor-framework/terminal-bench-science/pull/2864",
-      "additions": 29317,
+      "additions": 29325,
       "deletions": 0,
       "files": 367,
-      "updated": "2026-12-10T01:25:24Z",
-      "head": "f8546b75690d18c3b7b87bf7552724d154259208",
+      "updated": "2026-12-10T21:59:16Z",
+      "head": "bb310faf93cec025575ba5495d824e43ace4b458",
       "role": "author",
       "credit_url": null,
       "state": "open"
@@ -62,11 +62,11 @@
       "number": 2866,
       "title": "[TASK: Neuroscience] Laminar analysis of human prefrontal cortex from Visium spatial transcriptomics and H&E",
       "url": "https://github.com/harbor-framework/terminal-bench-science/pull/2866",
-      "additions": 84476,
+      "additions": 84508,
       "deletions": 0,
       "files": 97,
-      "updated": "2026-12-10T00:38:09Z",
-      "head": "f04cc9f7f19162575a9411c01f8b00cf67839837",
+      "updated": "2026-12-10T21:59:19Z",
+      "head": "b94a66d6a567f7efa7e8786b481fa0d3b5e9d0fb",
       "role": "author",
       "credit_url": null,
       "state": "open"
