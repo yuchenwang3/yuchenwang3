@@ -36,7 +36,7 @@ def typing_header():
 
 
 BADGES = [
-    ("Website", "https://yuchenwang3.github.io/", "1F6FEB", "site-icon"),
+    ("Website", "https://yuchenwang3.github.io/", "24292F", "site-icon"),
     ("CV", "https://yuchenwang3.github.io/CV.pdf", "455A64", "readthedocs"),
     ("Scholar", "https://scholar.google.com/citations?user=NharhG8AAAAJ", "4285F4", "googlescholar"),
     ("LinkedIn", "https://www.linkedin.com/in/yuchen3", "0A66C2", "linkedin"),

@@ -1,31 +1,43 @@
-# Usage: python render_name.py playfair-display-latin-700-normal.woff ../assets  (font from @fontsource/playfair-display)
+# Usage: python render_name.py eb-garamond-latin-600-normal.woff ../assets
+# (font file from the @fontsource/eb-garamond npm package)
+"""Render the profile name as outlined SVG paths, so GitHub needs no web font."""
 import sys
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
-font=TTFont(sys.argv[1]); out=sys.argv[2]
-gs=font.getGlyphSet(); cmap=font.getBestCmap(); upm=font['head'].unitsPerEm
-hmtx=font['hmtx']
-def path(text,size,x0,base):
-    pen=SVGPathPen(gs); s=size/upm; x=0
-    for ch in text:
-        g=cmap.get(ord(ch))
-        if g is None: continue
-        gs[g].draw(TransformPen(pen,(s,0,0,-s,x0+x*s,base)))
-        x+=hmtx[g][0]
-    return pen.getCommands(), x*s
-name="Yuchen (Ean) Wang"
-d,w=path(name,56,4,62)
-W=int(w+12); H=84
-for theme,(c1,c2,c3) in {"light":("#1f6feb","#8250df","#0e9f8f"),"dark":("#58a6ff","#bc8cff","#3fd6c0")}.items():
-    svg=f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{name}">
-<title>{name}</title>
-<defs><linearGradient id="g" x1="0" y1="0" x2="{W*2}" y2="0" gradientUnits="userSpaceOnUse" spreadMethod="reflect">
-<stop offset="0" stop-color="{c1}"/><stop offset="0.5" stop-color="{c2}"/><stop offset="1" stop-color="{c3}"/>
-<animateTransform attributeName="gradientTransform" type="translate" values="0 0;-{W} 0;0 0" dur="8s" repeatCount="indefinite"/>
-</linearGradient></defs>
-<path d="{d}" fill="url(#g)"/>
+from fontTools.pens.boundsPen import BoundsPen
+
+NAME = "Yuchen (Ean) Wang"
+SIZE = 60
+INK = {"light": "#1d3b6e", "dark": "#a5c8ff"}
+
+
+def fmt(v):
+    return f"{v:.1f}".rstrip("0").rstrip(".")
+
+
+def main(font_path, out_dir):
+    font = TTFont(font_path)
+    gs, cmap, upm, hmtx = font.getGlyphSet(), font.getBestCmap(), font["head"].unitsPerEm, font["hmtx"]
+    s = SIZE / upm
+    pen, bounds, x = SVGPathPen(gs, ntos=fmt), BoundsPen(gs), 0
+    for ch in NAME:
+        g = cmap[ord(ch)]
+        t = (s, 0, 0, -s, x * s, 0)
+        gs[g].draw(TransformPen(pen, t))
+        gs[g].draw(TransformPen(bounds, t))
+        x += hmtx[g][0]
+    x0, y0, x1, y1 = bounds.bounds
+    pad = 6
+    w, h = x1 - x0 + 2 * pad, y1 - y0 + 2 * pad + 6
+    for theme, ink in INK.items():
+        svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{fmt(w)}" height="{fmt(h)}" viewBox="{fmt(x0 - pad)} {fmt(y0 - pad)} {fmt(w)} {fmt(h)}" role="img" aria-label="{NAME}">
+<title>{NAME}</title>
+<path d="{pen.getCommands()}" fill="{ink}"/>
 </svg>
 '''
-    open(f"{out}/name-{theme}.svg","w").write(svg)
-print(W,H)
+        open(f"{out_dir}/name-{theme}.svg", "w").write(svg)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1], sys.argv[2])
