@@ -44,16 +44,19 @@ BADGES = [
     ("WeChat", "https://raw.githubusercontent.com/yuchenwang3/yuchenwang3/main/assets/wechat-qr.jpg", "07C160", "wechat"),
 ]
 
-# Tool badges: each project's brand colour as background, official mark in white.
+# Tool badges: each project's official logo in its original colours on a light
+# tint of its brand colour. Single-colour marks come from Simple Icons;
+# multi-colour logos are pre-rendered local badges (see render_local_badges.py).
 STACK = [
-    ("PyTorch", "pytorch", "EE4C2C"),
-    ("CUDA", "nvidia", "76B900"),
-    ("Megatron--LM", "nvidia", "76B900"),
-    ("Ray", "ray", "028CF0"),
-    ("vLLM", "vllm", "30A2FF"),
-    ("SGLang", "file:assets/logos/sglang-white.png", "A63210"),  # colour sampled from the official logo
-    ("Hugging Face", "local:assets/badges/hugging-face.svg", "3A3B45"),  # official colour logo (see render_local_badges.py)
-    ("Python", "python", "3776AB"),
+    # (label, logo, background, logo colour)
+    ("PyTorch", "pytorch", "FDE6E1", "EE4C2C"),
+    ("CUDA", "nvidia", "ECF5DB", "76B900"),
+    ("Megatron--LM", "nvidia", "ECF5DB", "76B900"),
+    ("Ray", "ray", "DCEFFD", "028CF0"),
+    ("vLLM", "local:assets/badges/vllm.svg", "E2F2FF", None),
+    ("SGLang", "local:assets/badges/sglang.svg", "FBE5D9", None),
+    ("Hugging Face", "local:assets/badges/hugging-face.svg", "FFF4C7", None),
+    ("Python", "local:assets/badges/python.svg", "E3ECF3", None),
 ]
 
 
@@ -86,7 +89,7 @@ def badge(label, color, logo, url=None, logo_color=None):
 
 def intro_section():
     links = "\n".join(badge(label, color, logo, url) for label, url, color, logo in BADGES)
-    stack = "\n".join(badge(label, color, logo) for label, logo, color in STACK)
+    stack = "\n".join(badge(label, bg, logo, logo_color=lc) for label, logo, bg, lc in STACK)
     return f'''<picture>
 <source media="(prefers-color-scheme: dark)" srcset="./assets/name-dark.svg">
 <img height="64" src="./assets/name-light.svg" alt="Yuchen (Ean) Wang">
