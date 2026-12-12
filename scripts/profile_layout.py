@@ -52,7 +52,7 @@ STACK = [
     ("Ray", "ray", "028CF0"),
     ("vLLM", "vllm", "30A2FF"),
     ("SGLang", "file:assets/logos/sglang-white.png", "A63210"),  # colour sampled from the official logo
-    ("Hugging Face", "local:assets/badges/hugging-face.svg", "FFD21E"),  # brand yellow, white mark and text (see render_local_badges.py)
+    ("Hugging Face", "local:assets/badges/hugging-face.svg", "3A3B45"),  # official colour logo (see render_local_badges.py)
     ("Python", "python", "3776AB"),
 ]
 
