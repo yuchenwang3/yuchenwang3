@@ -1,14 +1,13 @@
-"""Compact, GitHub-native profile sections (no custom CSS or script required)."""
+"""Plain-markdown profile README."""
 from html import escape
 from urllib.parse import quote
 
 from profile_art import PR_DESIGN
 from render_contacts import CONTACTS
-from status_badges import status_link
 
 # Hugging Face downloadsAllTime for all 12 official quantized Occamy repos.
 # Source: /api/models?author=Accio-Lab&expand[]=downloadsAllTime (2026-11-05).
-QUANTIZED_DOWNLOADS = {
+QUANTIZED_DOWNLOADS = {  # kept for reference
     "GGUF": 1176549, "APEX-GGUF": 5118, "FP8": 688, "NVFP4": 4770,
     "MLX-3bit": 833, "MLX-4bit": 1089, "MLX-5bit": 294,
     "MLX-6bit": 511, "MLX-8bit": 157, "MLX-mxfp4": 327,
@@ -16,63 +15,38 @@ QUANTIZED_DOWNLOADS = {
 }
 
 
-def button(label, url, color="30363D"):
-    styles = {
-        "Website": ("181717", "vercel"), "CV": ("455A64", "readthedocs"),
-        "Scholar": ("4285F4", "googlescholar"), "LinkedIn": ("0A66C2", "linkedin"),
-        "Email": ("D14836", "gmail"), "Report": ("B31B1B", "arxiv"),
-        "WeChat · eangyc": ("07C160", "wechat"),
-        "Paper": ("B31B1B", "arxiv"), "Demo": ("087F5B", "vercel"),
-        "Model": ("FFD21E", "huggingface"), "Code": ("181717", "github"),
-        "Project": ("087F5B", "vercel"), "CUDA Attention": ("537C15", "nvidia"),
-        "RL for Legal Reasoning": ("6554A4", "readthedocs"),
-        "All contributions ↗": ("181717", "github"),
-        "Engineering notes ↗": ("455A64", "readthedocs"),
-    }
-    style = "flat-square"
-    extra = ""
-    if label in styles:
-        color, logo = styles[label]
-        style = "flat-square"
-        extra = f"&amp;logo={logo}&amp;logoColor={'black' if label == 'Model' else 'white'}"
-    badge = f"https://img.shields.io/badge/{quote(label, safe='')}-{color}?style={style}{extra}"
-    return f'<a href="{escape(url, quote=True)}"><img src="{badge}" alt="{escape(label)}"></a>'
+def occamy_downloads_note():
+    return "1.5M+ downloads on Hugging Face, counting official and community quantizations"
 
 
-def occamy_section():
-    return f'''### [Occamy-1.0](https://accio-lab.github.io/occamy/)
+def intro_section():
+    links = " · ".join(f"[{label.split(' ·')[0]}]({url})" for label, url in CONTACTS.values())
+    return f'''## Yuchen (Ean) Wang
 
-35B-A3B agent model for long-horizon tool use. **Core contributor** — post-training algorithms, infrastructure & data.<br>
-<a href="https://huggingface.co/collections/Accio-Lab/occamy-10" title="{sum(QUANTIZED_DOWNLOADS.values()):,} all-time downloads across 12 official quantized repositories"><strong>≈1.2M cumulative downloads</strong></a> across official quantized releases.
+I'm a CS master's student at UIUC and a research intern on Alibaba's Accio team. I work on post-training for
+tool-using agents, and on the environments, graders and training infrastructure that go with it.
+Before UIUC I studied AI at Peking University (Zhi Class).
 
-[Report](https://arxiv.org/abs/2609.11977) · [Demo](https://accio-lab.github.io/occamy/) · [Model](https://huggingface.co/Accio-Lab/Occamy-1.0) · [Code](https://github.com/Accio-Lab/occamy)
-'''
+{links}
 
-
-def evaluation_section():
-    base = "https://github.com/harbor-framework/terminal-bench-science"
-    return f'''
-### Agent evaluation
-
-Five [Terminal-Bench-Science]({base}) research tasks in review:
-[voice perturbation]({base}/pull/2841) · [red-giant asteroseismology]({base}/pull/2843) ·
-[GNSS station velocities]({base}/pull/2864) · [cortical layers]({base}/pull/2866) ·
-[palaeomagnetic directions]({base}/pull/3140).
-Each grades a submitted program on withheld data, with opposing pass gates calibrated against reference and ablated baselines.
-Merged: [NeMo RL #4193](https://github.com/NVIDIA-NeMo/RL/pull/4193) renders evaluation prompts as one complete conversation, so scored text and token IDs come from the same prompt.
 '''
 
 
 def research_section():
-    return '''<a id="research"></a>
+    return '''### Research
 
-### Other research
+- **[Occamy-1.0](https://accio-lab.github.io/occamy/)** (core contributor). A 35B-A3B agent model for long-horizon tool use.
+  I worked on the post-training recipe, async RL infrastructure and task/grader generation.
+  AutomationBench strict pass rate went from 7.5% to 27.6% over the base model; ''' + occamy_downloads_note() + '''.
+  [report](https://arxiv.org/abs/2609.11977) · [model](https://huggingface.co/Accio-Lab/Occamy-1.0) · [code](https://github.com/Accio-Lab/occamy)
+- **[CUAnything](https://arxiv.org/abs/2612.02927)** (first author). Turns API-based workflow benchmarks into GUI environments
+  for computer-use agents. On the same 600 AutomationBench tasks, DeepSeek V4.1 Flash solves 56% through the API and 9% through the GUI.
+- **[RareDx](https://arxiv.org/abs/2609.35549)** (co-first author). Graph-grounded RL for rare-disease diagnosis.
+- **CineFlow** (co-first author). Runs independent scenes of a video in parallel; 1.7–5.5× faster end to end on 8 H100s.
+- Smaller projects: [adaptive prompt packing](https://yuchenwang3.github.io/assets/pdf/projects/dynamic-prefill-online-packing-report.pdf),
+  [GPT-2 CUDA kernels](https://yuchenwang3.github.io/assets/pdf/projects/gpt2-processing-unit-report.pdf),
+  [RL for legal reasoning](https://yuchenwang3.github.io/assets/pdf/projects/legal-reasoning-thesis.pdf) (undergrad thesis).
 
-- **[CUAnything](https://arxiv.org/abs/2612.02927)** — Turning programmatic workflows into reusable GUI workbenches for computer-use evaluation and data collection.
-- **CineFlow** — Dependency-driven parallel video generation. Co-first author · 1.7–5.5× end-to-end speedup in the reported evaluation.
-- **[Dynamic Prefill](https://yuchenwang3.github.io/projects/prepack/)** — Adaptive batching and prompt packing; up to 20% lower TTFT on the reported traces. [Report](https://yuchenwang3.github.io/assets/pdf/projects/dynamic-prefill-online-packing-report.pdf) · [Code](https://github.com/Winlere/prepack-workspace)
-- **[RareDx](https://arxiv.org/abs/2609.35549)** — Graph-grounded RL for rare disease diagnosis. Co-first author.
-- [CUDA Attention](https://yuchenwang3.github.io/assets/pdf/projects/gpt2-processing-unit-report.pdf) · [RL for Legal Reasoning](https://yuchenwang3.github.io/assets/pdf/projects/legal-reasoning-thesis.pdf)
 '''
 
 
@@ -151,115 +125,70 @@ PR_LABELS = {
 }
 
 
+# Shorter, plainer wording for the PRs shown up front.
+PLAIN_NOTES = {
+    ("vllm-project/vllm", 54699): "convert BF16 MoE weights in place, halving peak memory while loading (7.88 → 3.94 GiB)",
+    ("flashinfer-ai/flashinfer", 4984): "FP8 KV prefill was silently dropping the K/V scales; put them back",
+    ("NVIDIA/Megatron-LM", 7864): "keep Adam's step counter when restoring a distributed checkpoint",
+    ("NVIDIA-NeMo/RL", 4193): "eval prompts were rendered piecemeal (duplicate system/start tokens); render the whole conversation once",
+    ("huggingface/datasets", 8670): "keep source shards through a streaming shuffle so DataLoader workers can still split the work (4 workers over 19 shards)",
+    ("modelscope/mcore-bridge", 211): "score packed QSA per document instead of across the whole pack (2.7× faster selector)",
+}
+
 # A short front-page selection; each also appears in the complete disclosure.
 HIGHLIGHTS = [
     ("vllm-project/vllm", 54699),
-    ("modelscope/mcore-bridge", 211),
+    ("flashinfer-ai/flashinfer", 4984),
+    ("NVIDIA/Megatron-LM", 7864),
+    ("NVIDIA-NeMo/RL", 4193),
     ("huggingface/datasets", 8670),
+    ("modelscope/mcore-bridge", 211),
 ]
 
 
-def contribution_table(prs, project_order):
-    projects = {repo: (name, avatar) for repo, name, avatar in PROJECTS}
-    rows = []
-    for repo in project_order:
-        name, avatar = projects[repo]
-        contributions = []
-        def contribution_line(p):
-            key = (repo, p["number"])
-            label = PR_LABELS.get(key)
-            if label is None:
-                label = " ".join(PR_DESIGN[key][4]) if key in PR_DESIGN else p["title"]
-            status = status_link(p)
-            credit = ""
-            if p.get("role") == "coauthor":
-                credit = "<br><sub>Co-author</sub>"
-            elif p.get("role") == "adopted_solution":
-                credit = f'<br><sub><a href="{escape(p["credit_url"], quote=True)}">Solution adopted by the PR author</a></sub>'
-            return f'<p>{status} {escape(label)}{credit}</p>'
-        contributions.extend(contribution_line(p) for p in prs if p["repo"] == repo)
-        if not contributions:
-            continue
-        rows.append(f'''<tr>
-<td width="28%" valign="top"><a href="https://github.com/{repo}"><strong>{name}</strong></a><br><sub><code>{repo.split('/')[0]}</code></sub></td>
-<td width="72%">{"".join(contributions)}</td>
-</tr>''')
-    return "<table>\n" + "\n".join(rows) + "\n</table>" if rows else ""
+def contribution_line(p, names):
+    key = (p["repo"], p["number"])
+    label = PR_LABELS.get(key)
+    if label is None:
+        label = " ".join(PR_DESIGN[key][4]) if key in PR_DESIGN else p["title"]
+    credit = ""
+    if p.get("role") == "coauthor":
+        credit = " (co-author)"
+    elif p.get("role") == "adopted_solution":
+        credit = f' ([my fix was adopted by the PR author]({p["credit_url"]}))'
+    label = PLAIN_NOTES.get(key, label)
+    return f'- [{names[p["repo"]]} #{p["number"]}]({p["url"]}): {label}{credit}'
 
 
 def contribution_section(prs):
-    # Retain the full snapshot for history/refresh, but only show active or
-    # merged work on the profile. Closed-only projects disappear automatically.
+    # Keep the full snapshot for history/refresh, but only show active or merged work.
     visible = [p for p in prs if p["state"] in ("merged", "open")]
-    merged_count = sum(p["state"] == "merged" and p.get("role") != "adopted_solution" for p in visible)
-    adopted_count = sum(p["state"] == "merged" and p.get("role") == "adopted_solution" for p in visible)
-    open_count = sum(p["state"] == "open" for p in visible)
-    project_count = len({p["repo"] for p in visible})
-    adopted_summary = f'<strong>{adopted_count} adopted solution{("s" if adopted_count != 1 else "")}</strong> · ' if adopted_count else ""
-    summary = (f'<strong>{merged_count} merged</strong> · ' + adopted_summary +
-               f'<strong>{open_count} open</strong> · {project_count} projects')
-    by_key = {(p["repo"], p["number"]): p for p in visible}
-    featured = [by_key[key] for key in HIGHLIGHTS if key in by_key]
     names = {repo: name for repo, name, _ in PROJECTS}
-    highlights = []
-    for p in featured:
-        label = PR_LABELS[(p["repo"], p["number"])]
-        highlights.append(
-            f'<li><a href="{escape(p["url"], quote=True)}"><strong>{names[p["repo"]]} #{p["number"]}</strong></a> '
-            f'<code>{p["state"]}</code> — {escape(label)}</li>'
-        )
-    selected = '<ul>\n' + '\n'.join(highlights) + '\n</ul>\n\n' if highlights else ''
-    ordered = sorted(visible, key=lambda p: {"merged": 0, "open": 1}[p["state"]])
-    full_list = contribution_table(ordered, [repo for repo, _, _ in PROJECTS])
-    footer = ('[All authored PRs](https://github.com/search?q=author%3Ayuchenwang3+is%3Apr&type=pullrequests) · '
-              '[Engineering notes](https://yuchenwang3.github.io/projects/open-source-systems/)')
-    return ('\n\n' + selected + '<details>\n<summary>Full PR list · ' + summary + '</summary>\n\n'
-            + full_list + '\n\n' + footer + '\n\n</details>\n\n')
-
-
-def snake_section():
-    base = "https://raw.githubusercontent.com/yuchenwang3/yuchenwang3/output/"
-    return f'''\n#### Contribution trail
-
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="{base}github-snake-dark.svg">
-<img width="100%" src="{base}github-snake.svg" alt="Snake animation of my GitHub contribution history">
-</picture>
-'''
+    order = {repo: i for i, (repo, _, _) in enumerate(PROJECTS)}
+    merged = [p for p in visible if p["state"] == "merged"]
+    pending = [p for p in visible if p["state"] == "open"]
+    merged_count = sum(p.get("role") != "adopted_solution" for p in merged)
+    projects = len({p["repo"] for p in merged})
+    by_key = {(p["repo"], p["number"]): p for p in visible}
+    picks = [by_key[k] for k in HIGHLIGHTS if k in by_key]
+    rest = sorted((p for p in merged if p not in picks), key=lambda p: (order[p["repo"]], p["number"]))
+    pending.sort(key=lambda p: (order[p["repo"]], p["number"]))
+    out = [f"\n\n{merged_count} merged PRs across {projects} projects so far. A few I'd point to:\n"]
+    out += [contribution_line(p, names) for p in picks]
+    if rest:
+        out.append("\n<details>\n<summary>Other merged PRs</summary>\n")
+        out += [contribution_line(p, names) for p in rest]
+        out.append("\n</details>")
+    if pending:
+        out.append(f"\n<details>\n<summary>In review ({len(pending)})</summary>\n")
+        out += [contribution_line(p, names) for p in pending]
+        out.append("\n</details>")
+    out.append("\n[All my PRs](https://github.com/search?q=author%3Ayuchenwang3+is%3Apr&type=pullrequests)\n\n")
+    return "\n".join(out)
 
 
 def render_readme(prs):
-    header = '''<a id="yuchen-ean-wang"></a>
-
-## `>` Yuchen (Ean) Wang
-
-Agentic post-training, evaluation & ML systems · M.S. CS [@illinois](https://github.com/illinois) · Research intern [@Accio-Lab](https://github.com/Accio-Lab) / [@alibaba](https://github.com/alibaba).
-
-'''
-    contacts = '<p>\n' + "\n".join(button(label, url) for label, url in CONTACTS.values()) + "\n</p>\n\n"
-    return (header + contacts + occamy_section() + evaluation_section()
-            + '\n<a id="patches"></a>\n\n### Selected contributions\n\n<!-- PR-PREVIEWS:START -->'
+    return (intro_section() + research_section()
+            + "### Open source\n\n<!-- PR-PREVIEWS:START -->"
             + contribution_section(prs) + "<!-- PR-PREVIEWS:END -->\n"
-            + '\n' + research_section()
-            + "\nReviewer, [WSDM 2027](https://www.wsdm-conference.org/2027/).\n"
-            + '\n<a id="activity"></a>\n\n<details>\n<summary>Activity</summary>\n\n'
-            + widget_section() + snake_section() + '\n</details>\n')
-
-
-def widget_section():
-    badges = '''<p>
-<a href="https://github.com/yuchenwang3?tab=followers"><img src="https://img.shields.io/github/followers/yuchenwang3?label=Follow&amp;style=social" alt="Follow on GitHub"></a>
-<a href="https://github.com/yuchenwang3?tab=repositories&amp;sort=stargazers"><img src="https://img.shields.io/github/stars/yuchenwang3?label=Stars&amp;style=social" alt="Stars on my repositories"></a>
-<a href="https://github.com/search?q=author%3Ayuchenwang3+is%3Apr+is%3Aopen&amp;type=pullrequests"><img src="https://img.shields.io/badge/PRs-in_flight-426dab?style=flat-square&amp;logo=git&amp;logoColor=white" alt="Explore my open pull requests"></a>
-</p>
-'''
-    widgets = []
-    for kind, label, target in [
-        ("activity", "GitHub contribution rhythm over 26 weeks", "https://github.com/yuchenwang3?tab=overview"),
-        ("languages", "Primary languages of my public non-fork repositories", "https://github.com/yuchenwang3?tab=repositories"),
-    ]:
-        widgets.append(f'''<a href="{target}"><picture>
-<source media="(prefers-color-scheme: dark)" srcset="./assets/widgets/{kind}-dark.svg">
-<img width="390" src="./assets/widgets/{kind}-light.svg" alt="{label}">
-</picture></a>''')
-    return badges + '\n<p>\n' + '\n'.join(widgets) + '\n</p>\n\n'
+            + "\nAlso: reviewer for [WSDM 2027](https://www.wsdm-conference.org/2027/).\n")
