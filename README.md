@@ -1,12 +1,32 @@
-## Yuchen (Ean) Wang
+## Hi, I'm Yuchen (Ean) Wang 👋
+
+<a href="https://yuchenwang3.github.io/"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3200&pause=900&color=2F81F7&center=false&vCenter=true&width=520&height=36&lines=Post-training%20for%20tool-using%20agents;SFT%20%C2%B7%20RL%20%C2%B7%20environments%20%C2%B7%20graders;Core%20contributor%20to%20Occamy-1.0;16%20merged%20PRs%20upstream%20and%20counting" alt="Post-training for tool-using agents / SFT · RL · environments · graders / Core contributor to Occamy-1.0 / 16 merged PRs upstream and counting"></a>
 
 I'm a CS master's student at UIUC and a research intern on Alibaba's Accio team. I work on post-training for
 tool-using agents, and on the environments, graders and training infrastructure that go with it.
 Before UIUC I studied AI at Peking University (Zhi Class).
 
-[Website](https://yuchenwang3.github.io/) · [Scholar](https://scholar.google.com/citations?user=NharhG8AAAAJ) · [LinkedIn](https://www.linkedin.com/in/yuchen3) · [Email](mailto:yuchenwang0303@gmail.com) · [WeChat](https://raw.githubusercontent.com/yuchenwang3/yuchenwang3/main/assets/wechat-qr.jpg)
+<p>
+<a href="https://yuchenwang3.github.io/"><img src="https://img.shields.io/badge/Website-1F6FEB?style=flat-square&amp;logo=googlechrome&amp;logoColor=white" alt="Website"></a>
+<a href="https://yuchenwang3.github.io/CV.pdf"><img src="https://img.shields.io/badge/CV-455A64?style=flat-square&amp;logo=readthedocs&amp;logoColor=white" alt="CV"></a>
+<a href="https://scholar.google.com/citations?user=NharhG8AAAAJ"><img src="https://img.shields.io/badge/Scholar-4285F4?style=flat-square&amp;logo=googlescholar&amp;logoColor=white" alt="Scholar"></a>
+<a href="https://www.linkedin.com/in/yuchen3"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn"></a>
+<a href="mailto:yuchenwang0303@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=flat-square&amp;logo=gmail&amp;logoColor=white" alt="Email"></a>
+<a href="https://raw.githubusercontent.com/yuchenwang3/yuchenwang3/main/assets/wechat-qr.jpg"><img src="https://img.shields.io/badge/WeChat-07C160?style=flat-square&amp;logo=wechat&amp;logoColor=white" alt="WeChat"></a>
+</p>
 
-### Research
+<p>
+<img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&amp;logo=pytorch&amp;logoColor=white" alt="PyTorch">
+<img src="https://img.shields.io/badge/CUDA-76B900?style=flat-square&amp;logo=nvidia&amp;logoColor=white" alt="CUDA">
+<img src="https://img.shields.io/badge/Megatron--LM-76B900?style=flat-square&amp;logo=nvidia&amp;logoColor=white" alt="Megatron-LM">
+<img src="https://img.shields.io/badge/Ray-028CF0?style=flat-square&amp;logo=ray&amp;logoColor=white" alt="Ray">
+<img src="https://img.shields.io/badge/vLLM-30A2FF?style=flat-square&amp;logo=vllm&amp;logoColor=white" alt="vLLM">
+<img src="https://img.shields.io/badge/SGLang-8B5CF6?style=flat-square&amp;logo=lightning&amp;logoColor=white" alt="SGLang">
+<img src="https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&amp;logo=huggingface&amp;logoColor=black" alt="Hugging Face">
+<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python">
+</p>
+
+### 🔬 Research
 
 - **[Occamy-1.0](https://accio-lab.github.io/occamy/)** (core contributor). A 35B-A3B agent model for long-horizon tool use.
   I worked on the post-training recipe, async RL infrastructure and task/grader generation.
@@ -20,7 +40,7 @@ Before UIUC I studied AI at Peking University (Zhi Class).
   [GPT-2 CUDA kernels](https://yuchenwang3.github.io/assets/pdf/projects/gpt2-processing-unit-report.pdf),
   [RL for legal reasoning](https://yuchenwang3.github.io/assets/pdf/projects/legal-reasoning-thesis.pdf) (undergrad thesis).
 
-### Open source
+### 🛠️ Open source
 
 <!-- PR-PREVIEWS:START -->
 
@@ -85,3 +105,21 @@ Before UIUC I studied AI at Peking University (Zhi Class).
 <!-- PR-PREVIEWS:END -->
 
 Also: reviewer for [WSDM 2027](https://www.wsdm-conference.org/2027/).
+
+### 📈 Activity
+
+<p>
+<a href="https://github.com/yuchenwang3"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="./assets/widgets/activity-dark.svg">
+<img width="49%" src="./assets/widgets/activity-light.svg" alt="Contribution activity over 26 weeks">
+</picture></a>
+<a href="https://github.com/yuchenwang3"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="./assets/widgets/languages-dark.svg">
+<img width="49%" src="./assets/widgets/languages-light.svg" alt="Languages in my public repositories">
+</picture></a>
+</p>
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/yuchenwang3/yuchenwang3/output/github-snake-dark.svg">
+<img width="100%" src="https://raw.githubusercontent.com/yuchenwang3/yuchenwang3/output/github-snake.svg" alt="Snake eating my GitHub contribution graph">
+</picture>

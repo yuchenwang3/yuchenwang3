@@ -19,21 +19,69 @@ def occamy_downloads_note():
     return "1.5M+ downloads on Hugging Face, counting official and community quantizations"
 
 
+TYPING_LINES = [
+    "Post-training for tool-using agents",
+    "SFT · RL · environments · graders",
+    "Core contributor to Occamy-1.0",
+    "16 merged PRs upstream and counting",
+]
+
+
+def typing_header():
+    from urllib.parse import quote
+    lines = ";".join(TYPING_LINES)
+    url = ("https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3200&pause=900"
+           "&color=2F81F7&center=false&vCenter=true&width=520&height=36&lines=" + quote(lines, safe=";"))
+    return f'<a href="https://yuchenwang3.github.io/"><img src="{url}" alt="{escape(" / ".join(TYPING_LINES))}"></a>'
+
+
+BADGES = [
+    ("Website", "https://yuchenwang3.github.io/", "1F6FEB", "googlechrome"),
+    ("CV", "https://yuchenwang3.github.io/CV.pdf", "455A64", "readthedocs"),
+    ("Scholar", "https://scholar.google.com/citations?user=NharhG8AAAAJ", "4285F4", "googlescholar"),
+    ("LinkedIn", "https://www.linkedin.com/in/yuchen3", "0A66C2", "linkedin"),
+    ("Email", "mailto:yuchenwang0303@gmail.com", "D14836", "gmail"),
+    ("WeChat", "https://raw.githubusercontent.com/yuchenwang3/yuchenwang3/main/assets/wechat-qr.jpg", "07C160", "wechat"),
+]
+
+STACK = [
+    ("PyTorch", "EE4C2C", "pytorch"), ("CUDA", "76B900", "nvidia"), ("Megatron--LM", "76B900", "nvidia"),
+    ("Ray", "028CF0", "ray"), ("vLLM", "30A2FF", "vllm"), ("SGLang", "8B5CF6", "lightning"),
+    ("Hugging Face", "FFD21E", "huggingface"), ("Python", "3776AB", "python"),
+]
+
+
+def badge(label, color, logo, url=None):
+    logo_color = "black" if color == "FFD21E" else "white"
+    img = (f'<img src="https://img.shields.io/badge/{quote(label, safe="-")}-{color}?style=flat-square'
+           f'&amp;logo={logo}&amp;logoColor={logo_color}" alt="{escape(label.replace("--", "-"))}">')
+    return f'<a href="{escape(url, quote=True)}">{img}</a>' if url else img
+
+
 def intro_section():
-    links = " · ".join(f"[{label.split(' ·')[0]}]({url})" for label, url in CONTACTS.values())
-    return f'''## Yuchen (Ean) Wang
+    links = "\n".join(badge(label, color, logo, url) for label, url, color, logo in BADGES)
+    stack = "\n".join(badge(label, color, logo) for label, color, logo in STACK)
+    return f'''## Hi, I'm Yuchen (Ean) Wang 👋
+
+{typing_header()}
 
 I'm a CS master's student at UIUC and a research intern on Alibaba's Accio team. I work on post-training for
 tool-using agents, and on the environments, graders and training infrastructure that go with it.
 Before UIUC I studied AI at Peking University (Zhi Class).
 
+<p>
 {links}
+</p>
+
+<p>
+{stack}
+</p>
 
 '''
 
 
 def research_section():
-    return '''### Research
+    return '''### 🔬 Research
 
 - **[Occamy-1.0](https://accio-lab.github.io/occamy/)** (core contributor). A 35B-A3B agent model for long-horizon tool use.
   I worked on the post-training recipe, async RL infrastructure and task/grader generation.
@@ -189,6 +237,28 @@ def contribution_section(prs):
 
 def render_readme(prs):
     return (intro_section() + research_section()
-            + "### Open source\n\n<!-- PR-PREVIEWS:START -->"
+            + "### 🛠️ Open source\n\n<!-- PR-PREVIEWS:START -->"
             + contribution_section(prs) + "<!-- PR-PREVIEWS:END -->\n"
-            + "\nAlso: reviewer for [WSDM 2027](https://www.wsdm-conference.org/2027/).\n")
+            + "\nAlso: reviewer for [WSDM 2027](https://www.wsdm-conference.org/2027/).\n"
+            + activity_section())
+
+
+def activity_section():
+    snake = "https://raw.githubusercontent.com/yuchenwang3/yuchenwang3/output/"
+    widgets = "\n".join(f'''<a href="https://github.com/yuchenwang3"><picture>
+<source media="(prefers-color-scheme: dark)" srcset="./assets/widgets/{kind}-dark.svg">
+<img width="49%" src="./assets/widgets/{kind}-light.svg" alt="{alt}">
+</picture></a>''' for kind, alt in [("activity", "Contribution activity over 26 weeks"),
+                                 ("languages", "Languages in my public repositories")])
+    return f'''
+### 📈 Activity
+
+<p>
+{widgets}
+</p>
+
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="{snake}github-snake-dark.svg">
+<img width="100%" src="{snake}github-snake.svg" alt="Snake eating my GitHub contribution graph">
+</picture>
+'''
