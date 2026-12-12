@@ -36,7 +36,7 @@ def typing_header():
 
 
 BADGES = [
-    ("Website", "https://yuchenwang3.github.io/", "1F6FEB", "googlechrome"),
+    ("Website", "https://yuchenwang3.github.io/", "1F6FEB", "site-icon"),
     ("CV", "https://yuchenwang3.github.io/CV.pdf", "455A64", "readthedocs"),
     ("Scholar", "https://scholar.google.com/citations?user=NharhG8AAAAJ", "4285F4", "googlescholar"),
     ("LinkedIn", "https://www.linkedin.com/in/yuchen3", "0A66C2", "linkedin"),
@@ -51,10 +51,21 @@ STACK = [
 ]
 
 
+def site_icon_data_uri():
+    import base64
+    from pathlib import Path
+    svg = (Path(__file__).resolve().parents[1] / "assets" / "site-icon.svg").read_bytes()
+    return "data:image/svg+xml;base64," + base64.b64encode(svg).decode()
+
+
 def badge(label, color, logo, url=None):
-    logo_color = "black" if color == "FFD21E" else "white"
+    if logo == "site-icon":  # the website's own favicon
+        logo_part = "&amp;logo=" + quote(site_icon_data_uri(), safe="")
+    else:
+        logo_color = "black" if color == "FFD21E" else "white"
+        logo_part = f"&amp;logo={logo}&amp;logoColor={logo_color}"
     img = (f'<img src="https://img.shields.io/badge/{quote(label, safe="-")}-{color}?style=flat-square'
-           f'&amp;logo={logo}&amp;logoColor={logo_color}" alt="{escape(label.replace("--", "-"))}">')
+           f'{logo_part}" alt="{escape(label.replace("--", "-"))}">')
     return f'<a href="{escape(url, quote=True)}">{img}</a>' if url else img
 
 
