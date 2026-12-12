@@ -30,7 +30,7 @@ TYPING_LINES = [
 def typing_header():
     from urllib.parse import quote
     lines = ";".join(TYPING_LINES)
-    url = ("https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3200&pause=900"
+    url = ("https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=20&duration=3200&pause=900"
            "&color=2F81F7&center=false&vCenter=true&width=520&height=36&lines=" + quote(lines, safe=";"))
     return f'<a href="https://yuchenwang3.github.io/"><img src="{url}" alt="{escape(" / ".join(TYPING_LINES))}"></a>'
 
@@ -61,7 +61,10 @@ def badge(label, color, logo, url=None):
 def intro_section():
     links = "\n".join(badge(label, color, logo, url) for label, url, color, logo in BADGES)
     stack = "\n".join(badge(label, color, logo) for label, color, logo in STACK)
-    return f'''## Hi, I'm Yuchen (Ean) Wang 👋
+    return f'''<picture>
+<source media="(prefers-color-scheme: dark)" srcset="./assets/name-dark.svg">
+<img height="64" src="./assets/name-light.svg" alt="Yuchen (Ean) Wang">
+</picture>
 
 {typing_header()}
 

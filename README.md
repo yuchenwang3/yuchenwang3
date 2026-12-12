@@ -1,6 +1,9 @@
-## Hi, I'm Yuchen (Ean) Wang 👋
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="./assets/name-dark.svg">
+<img height="64" src="./assets/name-light.svg" alt="Yuchen (Ean) Wang">
+</picture>
 
-<a href="https://yuchenwang3.github.io/"><img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&duration=3200&pause=900&color=2F81F7&center=false&vCenter=true&width=520&height=36&lines=Post-training%20for%20tool-using%20agents;SFT%20%C2%B7%20RL%20%C2%B7%20environments%20%C2%B7%20graders;Core%20contributor%20to%20Occamy-1.0;16%20merged%20PRs%20upstream%20and%20counting" alt="Post-training for tool-using agents / SFT · RL · environments · graders / Core contributor to Occamy-1.0 / 16 merged PRs upstream and counting"></a>
+<a href="https://yuchenwang3.github.io/"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=20&duration=3200&pause=900&color=2F81F7&center=false&vCenter=true&width=520&height=36&lines=Post-training%20for%20tool-using%20agents;SFT%20%C2%B7%20RL%20%C2%B7%20environments%20%C2%B7%20graders;Core%20contributor%20to%20Occamy-1.0;16%20merged%20PRs%20upstream%20and%20counting" alt="Post-training for tool-using agents / SFT · RL · environments · graders / Core contributor to Occamy-1.0 / 16 merged PRs upstream and counting"></a>
 
 I'm a CS master's student at UIUC and a research intern on Alibaba's Accio team. I work on post-training for
 tool-using agents, and on the environments, graders and training infrastructure that go with it.
