@@ -9,6 +9,8 @@ I'm a CS master's student at UIUC and a research intern on Alibaba's Accio team.
 tool-using agents, and on the environments, graders and training infrastructure that go with it.
 Before UIUC I studied AI at Peking University (Zhi Class).
 
+Tools I use most: PyTorch, Megatron-LM, NeMo RL, Ray, vLLM, SGLang and CUDA.
+
 <p>
 <a href="https://yuchenwang3.github.io/"><img src="https://img.shields.io/badge/Website-24292F?style=flat-square&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyNiIgZmlsbD0iIzBkMTExNyIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNi45IDc4LjgpIiBkPSJNMTMuMyAxNC40IDE5LjQgLTIuNCAzIC00NEgxNEwyMi4yIC0yMS41UTIyLjggLTE5LjcgMjMuNCAtMTcuMVEyNC4xIC0xNC41IDI0LjQgLTEyLjhRMjQuOCAtMTQuNSAyNS40IC0xNy4xUTI2LjEgLTE5LjcgMjYuNyAtMjEuNUwzNC40IC00NEg0NUwyMy44IDE0LjRaTTUyLjggMTFWMkg5MS4yVjExWiIgZmlsbD0iIzNmYjk1MCIvPgo8L3N2Zz4K" alt="Website"></a>
 <a href="https://yuchenwang3.github.io/CV.pdf"><img src="https://img.shields.io/badge/CV-455A64?style=flat-square&amp;logo=readthedocs&amp;logoColor=white" alt="CV"></a>
@@ -16,17 +18,6 @@ Before UIUC I studied AI at Peking University (Zhi Class).
 <a href="https://www.linkedin.com/in/yuchen3"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&amp;logo=linkedin&amp;logoColor=white" alt="LinkedIn"></a>
 <a href="mailto:yuchenwang0303@gmail.com"><img src="https://img.shields.io/badge/Email-D14836?style=flat-square&amp;logo=gmail&amp;logoColor=white" alt="Email"></a>
 <a href="https://raw.githubusercontent.com/yuchenwang3/yuchenwang3/main/assets/wechat-qr.jpg"><img src="https://img.shields.io/badge/WeChat-07C160?style=flat-square&amp;logo=wechat&amp;logoColor=white" alt="WeChat"></a>
-</p>
-
-<p>
-<img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&amp;logo=pytorch&amp;logoColor=white" alt="PyTorch">
-<img src="https://img.shields.io/badge/CUDA-76B900?style=flat-square&amp;logo=nvidia&amp;logoColor=white" alt="CUDA">
-<img src="https://img.shields.io/badge/Megatron--LM-76B900?style=flat-square&amp;logo=nvidia&amp;logoColor=white" alt="Megatron-LM">
-<img src="https://img.shields.io/badge/Ray-028CF0?style=flat-square&amp;logo=ray&amp;logoColor=white" alt="Ray">
-<img src="https://img.shields.io/badge/vLLM-30A2FF?style=flat-square&amp;logo=vllm&amp;logoColor=white" alt="vLLM">
-<img src="https://img.shields.io/badge/SGLang-8B5CF6?style=flat-square&amp;logo=lightning&amp;logoColor=white" alt="SGLang">
-<img src="https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&amp;logo=huggingface&amp;logoColor=black" alt="Hugging Face">
-<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python">
 </p>
 
 ### 🔬 Research

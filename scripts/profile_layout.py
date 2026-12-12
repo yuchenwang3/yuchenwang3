@@ -44,11 +44,7 @@ BADGES = [
     ("WeChat", "https://raw.githubusercontent.com/yuchenwang3/yuchenwang3/main/assets/wechat-qr.jpg", "07C160", "wechat"),
 ]
 
-STACK = [
-    ("PyTorch", "EE4C2C", "pytorch"), ("CUDA", "76B900", "nvidia"), ("Megatron--LM", "76B900", "nvidia"),
-    ("Ray", "028CF0", "ray"), ("vLLM", "30A2FF", "vllm"), ("SGLang", "8B5CF6", "lightning"),
-    ("Hugging Face", "FFD21E", "huggingface"), ("Python", "3776AB", "python"),
-]
+TOOLS = "PyTorch, Megatron-LM, NeMo RL, Ray, vLLM, SGLang and CUDA"
 
 
 def site_icon_data_uri():
@@ -71,7 +67,6 @@ def badge(label, color, logo, url=None):
 
 def intro_section():
     links = "\n".join(badge(label, color, logo, url) for label, url, color, logo in BADGES)
-    stack = "\n".join(badge(label, color, logo) for label, color, logo in STACK)
     return f'''<picture>
 <source media="(prefers-color-scheme: dark)" srcset="./assets/name-dark.svg">
 <img height="64" src="./assets/name-light.svg" alt="Yuchen (Ean) Wang">
@@ -83,12 +78,10 @@ I'm a CS master's student at UIUC and a research intern on Alibaba's Accio team.
 tool-using agents, and on the environments, graders and training infrastructure that go with it.
 Before UIUC I studied AI at Peking University (Zhi Class).
 
-<p>
-{links}
-</p>
+Tools I use most: {TOOLS}.
 
 <p>
-{stack}
+{links}
 </p>
 
 '''
