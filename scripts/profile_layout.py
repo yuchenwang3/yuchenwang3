@@ -52,7 +52,7 @@ STACK = [
     ("Ray", "ray", "028CF0"),
     ("vLLM", "vllm", "30A2FF"),
     ("SGLang", "file:assets/logos/sglang-white.png", "A63210"),  # colour sampled from the official logo
-    ("Hugging Face", "huggingface", "FF9D00"),  # HF brand orange, so the mark and text can be white
+    ("Hugging Face", "local:assets/badges/hugging-face.svg", "FFD21E"),  # brand yellow, white mark and text (see render_local_badges.py)
     ("Python", "python", "3776AB"),
 ]
 
@@ -69,6 +69,9 @@ def site_icon_data_uri():
 
 
 def badge(label, color, logo, url=None, logo_color=None):
+    if logo.startswith("local:"):  # a pre-rendered badge stored in this repo
+        img = f'<img src="./{logo[6:]}" alt="{escape(label.replace("--", "-"))}">'
+        return f'<a href="{escape(url, quote=True)}">{img}</a>' if url else img
     if logo == "site-icon":  # the website's own favicon
         logo_part = "&amp;logo=" + quote(site_icon_data_uri(), safe="")
     elif logo.startswith("file:"):  # an official logo stored in this repo
