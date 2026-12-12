@@ -44,17 +44,16 @@ BADGES = [
     ("WeChat", "https://raw.githubusercontent.com/yuchenwang3/yuchenwang3/main/assets/wechat-qr.jpg", "07C160", "wechat"),
 ]
 
-# Tool badges: one neutral background, each project's official mark in its brand colour.
-STACK_BG = "24292F"
+# Tool badges: each project's brand colour as background, official mark in white.
 STACK = [
     ("PyTorch", "pytorch", "EE4C2C"),
     ("CUDA", "nvidia", "76B900"),
     ("Megatron--LM", "nvidia", "76B900"),
     ("Ray", "ray", "028CF0"),
     ("vLLM", "vllm", "30A2FF"),
-    ("SGLang", "file:assets/logos/sglang.png", None),
+    ("SGLang", "file:assets/logos/sglang.png", "A63210"),  # colour sampled from the official logo
     ("Hugging Face", "huggingface", "FFD21E"),
-    ("Python", "python", "FFD43B"),
+    ("Python", "python", "3776AB"),
 ]
 
 
@@ -84,7 +83,7 @@ def badge(label, color, logo, url=None, logo_color=None):
 
 def intro_section():
     links = "\n".join(badge(label, color, logo, url) for label, url, color, logo in BADGES)
-    stack = "\n".join(badge(label, STACK_BG, logo, logo_color=c) for label, logo, c in STACK)
+    stack = "\n".join(badge(label, color, logo) for label, logo, color in STACK)
     return f'''<picture>
 <source media="(prefers-color-scheme: dark)" srcset="./assets/name-dark.svg">
 <img height="64" src="./assets/name-light.svg" alt="Yuchen (Ean) Wang">

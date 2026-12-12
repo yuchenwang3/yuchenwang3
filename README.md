@@ -19,14 +19,14 @@ Before UIUC I studied AI at Peking University (Zhi Class).
 </p>
 
 <p>
-<img src="https://img.shields.io/badge/PyTorch-24292F?style=flat-square&amp;logo=pytorch&amp;logoColor=EE4C2C" alt="PyTorch">
-<img src="https://img.shields.io/badge/CUDA-24292F?style=flat-square&amp;logo=nvidia&amp;logoColor=76B900" alt="CUDA">
-<img src="https://img.shields.io/badge/Megatron--LM-24292F?style=flat-square&amp;logo=nvidia&amp;logoColor=76B900" alt="Megatron-LM">
-<img src="https://img.shields.io/badge/Ray-24292F?style=flat-square&amp;logo=ray&amp;logoColor=028CF0" alt="Ray">
-<img src="https://img.shields.io/badge/vLLM-24292F?style=flat-square&amp;logo=vllm&amp;logoColor=30A2FF" alt="vLLM">
-<img src="https://img.shields.io/badge/SGLang-24292F?style=flat-square&amp;logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD53MymMhCuNxCqNRHUVwCtNw2vRSa3UzLxyrjTVQCkLg7ksZvTim3qvKeoKgbGShXKfWOkLg3SVBr%2FAACkLgukLg7eo4yAAADhqI%2FYTADBRhPEakrIdlmkLg6lLw6oMQaoMAulMA26QAe7QRK2Rhe%2BZEjOSwDUVyHYYgDanIX00L60AAC%2FYADKSw7MUBbEZT3Vk3ufIACZMwClMA27RBTMAADUgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADvnHQDAAAAQHRSTlMA%2F%2FmwzDKW%2Ffn%2FF%2Ff%2F%2F%2F8Scv9MUgIob%2F8C%2Fw2E%2F%2F%2BLtBY2dFKL%2F%2F40RRH%2F%2FwMISmf%2F%2FwgFT3UFBgAAAAAAAAAA053kHgAAAapJREFUeNq1VWl3gkAMZLORwxXwRlQ8q61HPXr%2B%2F3%2FWeAAqa82%2Bvs5HXobJkEmwrH9Aa1w2qB4NgYCfXE4bwI%2FivQNY4nWjXE8ckIDkMN4QTvVCuFBldFUH%2F1wvApZEHYKUIJgELyM4HNtjqJgpvKskrV9CjzOKAUSpZ2xw5tCU0Cffng%2Bw%2FWJNrjmhYDiUjU2THT2iyKlJ%2FCzEl8KzThtJ1n7W6Y40HzREmNdqc9DmZQLb79t6cI4RCByoLgovg2JHMk2AR1%2F7tqthcWJhnsl9oam2xsFFxDyQ18Z19fRQ5BFTCjevmfZA6SL3cRFiQKngqZxK6yMawjKtj6C3oDthE6NTR8BqVzvKq69kWWup0CahTEkjcdKIaA6H%2FkOlaOzTxf200KSdfkKhPLfQerhet1myodExO6dKlswOsISG4cXm7fwFlG3YExqb0Ozlg4vEdj1GyIGMeUgnrqSI7ucpB9TOSTzebIb3A2FXEb6fRGyCS0s%2BC7xZzCSsaD%2BCnRCxy1Xw%2Bys62pVZwPbg08uFv%2BJ5wLkQRj8qGxw3RbaDv2Fdt3NMu9Yf8QOa1hfd%2F7l6lAAAAABJRU5ErkJggg%3D%3D" alt="SGLang">
-<img src="https://img.shields.io/badge/Hugging%20Face-24292F?style=flat-square&amp;logo=huggingface&amp;logoColor=FFD21E" alt="Hugging Face">
-<img src="https://img.shields.io/badge/Python-24292F?style=flat-square&amp;logo=python&amp;logoColor=FFD43B" alt="Python">
+<img src="https://img.shields.io/badge/PyTorch-EE4C2C?style=flat-square&amp;logo=pytorch&amp;logoColor=white" alt="PyTorch">
+<img src="https://img.shields.io/badge/CUDA-76B900?style=flat-square&amp;logo=nvidia&amp;logoColor=white" alt="CUDA">
+<img src="https://img.shields.io/badge/Megatron--LM-76B900?style=flat-square&amp;logo=nvidia&amp;logoColor=white" alt="Megatron-LM">
+<img src="https://img.shields.io/badge/Ray-028CF0?style=flat-square&amp;logo=ray&amp;logoColor=white" alt="Ray">
+<img src="https://img.shields.io/badge/vLLM-30A2FF?style=flat-square&amp;logo=vllm&amp;logoColor=white" alt="vLLM">
+<img src="https://img.shields.io/badge/SGLang-A63210?style=flat-square&amp;logo=data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAMAAABg3Am1AAAAwFBMVEUAAAD53MymMhCuNxCqNRHUVwCtNw2vRSa3UzLxyrjTVQCkLg7ksZvTim3qvKeoKgbGShXKfWOkLg3SVBr%2FAACkLgukLg7eo4yAAADhqI%2FYTADBRhPEakrIdlmkLg6lLw6oMQaoMAulMA26QAe7QRK2Rhe%2BZEjOSwDUVyHYYgDanIX00L60AAC%2FYADKSw7MUBbEZT3Vk3ufIACZMwClMA27RBTMAADUgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADvnHQDAAAAQHRSTlMA%2F%2FmwzDKW%2Ffn%2FF%2Ff%2F%2F%2F8Scv9MUgIob%2F8C%2Fw2E%2F%2F%2BLtBY2dFKL%2F%2F40RRH%2F%2FwMISmf%2F%2FwgFT3UFBgAAAAAAAAAA053kHgAAAapJREFUeNq1VWl3gkAMZLORwxXwRlQ8q61HPXr%2B%2F3%2FWeAAqa82%2Bvs5HXobJkEmwrH9Aa1w2qB4NgYCfXE4bwI%2FivQNY4nWjXE8ckIDkMN4QTvVCuFBldFUH%2F1wvApZEHYKUIJgELyM4HNtjqJgpvKskrV9CjzOKAUSpZ2xw5tCU0Cffng%2Bw%2FWJNrjmhYDiUjU2THT2iyKlJ%2FCzEl8KzThtJ1n7W6Y40HzREmNdqc9DmZQLb79t6cI4RCByoLgovg2JHMk2AR1%2F7tqthcWJhnsl9oam2xsFFxDyQ18Z19fRQ5BFTCjevmfZA6SL3cRFiQKngqZxK6yMawjKtj6C3oDthE6NTR8BqVzvKq69kWWup0CahTEkjcdKIaA6H%2FkOlaOzTxf200KSdfkKhPLfQerhet1myodExO6dKlswOsISG4cXm7fwFlG3YExqb0Ozlg4vEdj1GyIGMeUgnrqSI7ucpB9TOSTzebIb3A2FXEb6fRGyCS0s%2BC7xZzCSsaD%2BCnRCxy1Xw%2Bys62pVZwPbg08uFv%2BJ5wLkQRj8qGxw3RbaDv2Fdt3NMu9Yf8QOa1hfd%2F7l6lAAAAABJRU5ErkJggg%3D%3D" alt="SGLang">
+<img src="https://img.shields.io/badge/Hugging%20Face-FFD21E?style=flat-square&amp;logo=huggingface&amp;logoColor=black" alt="Hugging Face">
+<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&amp;logo=python&amp;logoColor=white" alt="Python">
 </p>
 
 ### 🔬 Research
