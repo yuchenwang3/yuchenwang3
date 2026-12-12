@@ -44,21 +44,38 @@ BADGES = [
     ("WeChat", "https://raw.githubusercontent.com/yuchenwang3/yuchenwang3/main/assets/wechat-qr.jpg", "07C160", "wechat"),
 ]
 
-TOOLS = "PyTorch, Megatron-LM, NeMo RL, Ray, vLLM, SGLang and CUDA"
+# Tool badges: one neutral background, each project's official mark in its brand colour.
+STACK_BG = "24292F"
+STACK = [
+    ("PyTorch", "pytorch", "EE4C2C"),
+    ("CUDA", "nvidia", "76B900"),
+    ("Megatron--LM", "nvidia", "76B900"),
+    ("Ray", "ray", "028CF0"),
+    ("vLLM", "vllm", "30A2FF"),
+    ("SGLang", "file:assets/logos/sglang.png", None),
+    ("Hugging Face", "huggingface", "FFD21E"),
+    ("Python", "python", "FFD43B"),
+]
+
+
+def data_uri(rel_path, mime):
+    import base64
+    from pathlib import Path
+    raw = (Path(__file__).resolve().parents[1] / rel_path).read_bytes()
+    return f"data:{mime};base64," + base64.b64encode(raw).decode()
 
 
 def site_icon_data_uri():
-    import base64
-    from pathlib import Path
-    svg = (Path(__file__).resolve().parents[1] / "assets" / "site-icon.svg").read_bytes()
-    return "data:image/svg+xml;base64," + base64.b64encode(svg).decode()
+    return data_uri("assets/site-icon.svg", "image/svg+xml")
 
 
-def badge(label, color, logo, url=None):
+def badge(label, color, logo, url=None, logo_color=None):
     if logo == "site-icon":  # the website's own favicon
         logo_part = "&amp;logo=" + quote(site_icon_data_uri(), safe="")
+    elif logo.startswith("file:"):  # an official logo stored in this repo
+        logo_part = "&amp;logo=" + quote(data_uri(logo[5:], "image/png"), safe="")
     else:
-        logo_color = "black" if color == "FFD21E" else "white"
+        logo_color = logo_color or ("black" if color == "FFD21E" else "white")
         logo_part = f"&amp;logo={logo}&amp;logoColor={logo_color}"
     img = (f'<img src="https://img.shields.io/badge/{quote(label, safe="-")}-{color}?style=flat-square'
            f'{logo_part}" alt="{escape(label.replace("--", "-"))}">')
@@ -67,6 +84,7 @@ def badge(label, color, logo, url=None):
 
 def intro_section():
     links = "\n".join(badge(label, color, logo, url) for label, url, color, logo in BADGES)
+    stack = "\n".join(badge(label, STACK_BG, logo, logo_color=c) for label, logo, c in STACK)
     return f'''<picture>
 <source media="(prefers-color-scheme: dark)" srcset="./assets/name-dark.svg">
 <img height="64" src="./assets/name-light.svg" alt="Yuchen (Ean) Wang">
@@ -78,10 +96,12 @@ I'm a CS master's student at UIUC and a research intern on Alibaba's Accio team.
 tool-using agents, and on the environments, graders and training infrastructure that go with it.
 Before UIUC I studied AI at Peking University (Zhi Class).
 
-Tools I use most: {TOOLS}.
-
 <p>
 {links}
+</p>
+
+<p>
+{stack}
 </p>
 
 '''
