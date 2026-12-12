@@ -122,7 +122,7 @@ def research_section():
 - **[CUAnything](https://arxiv.org/abs/2612.02927)** (first author). Turns API-based workflow benchmarks into GUI environments
   for computer-use agents. On the same 600 AutomationBench tasks, DeepSeek V4.1 Flash solves 56% through the API and 9% through the GUI.
 - **[RareDx](https://arxiv.org/abs/2609.35549)** (co-first author). Graph-grounded RL for rare-disease diagnosis.
-- **CineFlow** (co-first author). Runs independent scenes of a video in parallel; 1.7–5.5× faster end to end on 8 H100s.
+- **[OneReel](https://arxiv.org/abs/2611.10594)** (co-first author). Multi-scene video generation with full attention inside each scene and a small shared memory across scenes; 1.7–4.9× faster end to end than dense attention across four video models, no retraining.
 - Smaller projects: [adaptive prompt packing](https://yuchenwang3.github.io/assets/pdf/projects/dynamic-prefill-online-packing-report.pdf),
   [GPT-2 CUDA kernels](https://yuchenwang3.github.io/assets/pdf/projects/gpt2-processing-unit-report.pdf),
   [RL for legal reasoning](https://yuchenwang3.github.io/assets/pdf/projects/legal-reasoning-thesis.pdf) (undergrad thesis).
