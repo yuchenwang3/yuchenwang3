@@ -51,8 +51,8 @@ STACK = [
     ("Megatron--LM", "nvidia", "76B900"),
     ("Ray", "ray", "028CF0"),
     ("vLLM", "vllm", "30A2FF"),
-    ("SGLang", "file:assets/logos/sglang.png", "A63210"),  # colour sampled from the official logo
-    ("Hugging Face", "huggingface", "FFD21E"),
+    ("SGLang", "file:assets/logos/sglang-white.png", "A63210"),  # colour sampled from the official logo
+    ("Hugging Face", "huggingface", "FF9D00"),  # HF brand orange, so the mark and text can be white
     ("Python", "python", "3776AB"),
 ]
 
