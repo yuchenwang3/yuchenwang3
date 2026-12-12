@@ -168,7 +168,7 @@ def contribution_section(prs):
     merged = [p for p in visible if p["state"] == "merged"]
     pending = [p for p in visible if p["state"] == "open"]
     merged_count = sum(p.get("role") != "adopted_solution" for p in merged)
-    projects = len({p["repo"] for p in merged})
+    projects = len({p["repo"] for p in merged if p.get("role") != "adopted_solution"})
     by_key = {(p["repo"], p["number"]): p for p in visible}
     picks = [by_key[k] for k in HIGHLIGHTS if k in by_key]
     rest = sorted((p for p in merged if p not in picks), key=lambda p: (order[p["repo"]], p["number"]))

@@ -24,7 +24,7 @@ Before UIUC I studied AI at Peking University (Zhi Class).
 
 <!-- PR-PREVIEWS:START -->
 
-16 merged PRs across 12 projects so far. A few I'd point to:
+16 merged PRs across 11 projects so far. A few I'd point to:
 
 - [vLLM #54699](https://github.com/vllm-project/vllm/pull/54699): convert BF16 MoE weights in place, halving peak memory while loading (7.88 → 3.94 GiB)
 - [FlashInfer #4984](https://github.com/flashinfer-ai/flashinfer/pull/4984): FP8 KV prefill was silently dropping the K/V scales; put them back
