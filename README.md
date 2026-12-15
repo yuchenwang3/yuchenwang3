@@ -5,9 +5,7 @@
 
 <a href="https://yuchenwang3.github.io/"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=20&duration=3200&pause=900&color=2F81F7&center=false&vCenter=true&width=520&height=36&lines=Post-training%20for%20tool-using%20agents;SFT%20%C2%B7%20RL%20%C2%B7%20environments%20%C2%B7%20graders;Core%20contributor%20to%20Occamy-1.0;16%20merged%20PRs%20upstream%20and%20counting" alt="Post-training for tool-using agents / SFT · RL · environments · graders / Core contributor to Occamy-1.0 / 16 merged PRs upstream and counting"></a>
 
-I'm a CS master's student at UIUC and a research intern on Alibaba's Accio team. I work on post-training for
-tool-using agents, and on the environments, graders and training infrastructure that go with it.
-Before UIUC I studied AI at Peking University (Zhi Class).
+I'm a Research Intern at <a href="https://github.com/MoonshotAI"><img src="https://github.com/MoonshotAI.png?size=36" width="16" height="16" align="absmiddle" alt="Moonshot AI"> <strong>@MoonshotAI</strong></a> (Kimi) and a CS master's student at UIUC. Previously I was a research intern on Alibaba's Accio team in Sunnyvale. I work on post-training for tool-using agents, and on the environments, graders, and training infrastructure that go with it. Before UIUC I studied AI at Peking University (Zhi Class).
 
 <p>
 <a href="https://yuchenwang3.github.io/"><img src="https://img.shields.io/badge/Website-24292F?style=flat-square&amp;logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KPHJlY3Qgd2lkdGg9IjEyOCIgaGVpZ2h0PSIxMjgiIHJ4PSIyNiIgZmlsbD0iIzBkMTExNyIvPgo8cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxNi45IDc4LjgpIiBkPSJNMTMuMyAxNC40IDE5LjQgLTIuNCAzIC00NEgxNEwyMi4yIC0yMS41UTIyLjggLTE5LjcgMjMuNCAtMTcuMVEyNC4xIC0xNC41IDI0LjQgLTEyLjhRMjQuOCAtMTQuNSAyNS40IC0xNy4xUTI2LjEgLTE5LjcgMjYuNyAtMjEuNUwzNC40IC00NEg0NUwyMy44IDE0LjRaTTUyLjggMTFWMkg5MS4yVjExWiIgZmlsbD0iIzNmYjk1MCIvPgo8L3N2Zz4K" alt="Website"></a>
@@ -31,6 +29,7 @@ Before UIUC I studied AI at Peking University (Zhi Class).
 
 ### 🔬 Research
 
+- **[Terminal-Bench-Science](https://github.com/harbor-framework/terminal-bench-science/pulls?q=author%3Ayuchenwang3)** (task author, in review). Four research-grade agent evaluation tasks with reference solutions and automated graders scored on withheld scientific data: [asteroseismology on 70 Kepler light curves (#2843)](https://github.com/harbor-framework/terminal-bench-science/pull/2843), [GNSS velocity estimation (#2864)](https://github.com/harbor-framework/terminal-bench-science/pull/2864), [palaeomagnetic directions at 45 sites (#3140)](https://github.com/harbor-framework/terminal-bench-science/pull/3140), and [cortical layer mapping (#2866, co-developed)](https://github.com/harbor-framework/terminal-bench-science/pull/2866).
 - **[Occamy-1.0](https://accio-lab.github.io/occamy/)** (core contributor). A 35B-A3B agent model for long-horizon tool use.
   I worked on the post-training recipe, async RL infrastructure and task/grader generation.
   AutomationBench strict pass rate went from 7.5% to 27.6% over the base model; 1.5M+ downloads on Hugging Face, counting official and community quantizations.
