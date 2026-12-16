@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "pull_requests": [
     {
       "repo": "harbor-framework/terminal-bench-science",
@@ -9,7 +9,7 @@
       "additions": 9214,
       "deletions": 0,
       "files": 160,
-      "updated": "2026-12-15T00:42:46Z",
+      "updated": "2026-12-15T21:21:43Z",
       "head": "f6de2eead0f40f28949a93c810b661ee9e66922d",
       "role": "author",
       "credit_url": null,
@@ -37,7 +37,7 @@
       "additions": 31881,
       "deletions": 0,
       "files": 187,
-      "updated": "2026-12-15T11:21:03Z",
+      "updated": "2026-12-16T00:55:19Z",
       "head": "dcd23e5648724871393bbc769d848cd18af27b5d",
       "role": "author",
       "credit_url": null,
@@ -48,11 +48,11 @@
       "number": 2864,
       "title": "[TASK: Geodesy] Secular GNSS station velocities with honest uncertainties and an event catalogue",
       "url": "https://github.com/harbor-framework/terminal-bench-science/pull/2864",
-      "additions": 34644,
+      "additions": 36387,
       "deletions": 0,
-      "files": 385,
-      "updated": "2026-12-15T08:31:03Z",
-      "head": "723262e6e8f73b4cb20c205d8aa3d6c36c8beca5",
+      "files": 397,
+      "updated": "2026-12-16T06:08:04Z",
+      "head": "71fdbffb99b3bf4b1a65677846530b4f66bc59a3",
       "role": "author",
       "credit_url": null,
       "state": "open"
