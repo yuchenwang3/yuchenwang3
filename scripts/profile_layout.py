@@ -25,19 +25,22 @@ I'm pursuing an MCS at [UIUC](https://siebelschool.illinois.edu/). Previously, I
 def research_section():
     return '''### Selected research
 
-**[CUAnything](https://arxiv.org/abs/2612.02927)** · First author<br>
+**[CUAnything](https://arxiv.org/abs/2612.02927)** · Alibaba · 2026<br>
+**Yuchen Wang**, Xiaoying Xing, Tianyu Liu, Kunyu Shi<br>
 We turned API workflows into graphical interfaces while keeping the original graders. On the same 600 AutomationBench tasks, DeepSeek V4.1 Flash completed **56.17% via API** and **9.17% via GUI**.
 
 **[Occamy-1.0](https://accio-lab.github.io/occamy/)** · Core contributor at Alibaba · [Report](https://arxiv.org/abs/2609.11977) · [Model](https://huggingface.co/Accio-Lab/Occamy-1.0) · [Code](https://github.com/Accio-Lab/occamy)<br>
 I built task generators, state-based graders, and asynchronous RL infrastructure for long-horizon tool use. Our 35B-A3B model raised the AutomationBench strict pass rate from 7.5% to 27.6% over its base model.
 
-**[RareDx](https://openreview.net/forum?id=Y1xa7cmhcF)** · **ICLR 2027** · Co-first author · [arXiv](https://arxiv.org/abs/2609.35549)<br>
+**[RareDx](https://openreview.net/forum?id=Y1xa7cmhcF)** · **ICLR 2027** · [arXiv](https://arxiv.org/abs/2609.35549)<br>
+Bo Zhang, **Yuchen Wang**, Dongbai Li, Matthew Yu Heng Wong, Qingkai Zeng, Lijun Wang, Tien-Yin Wong, Peng Cui, Tianyu Liu<br>
 We used a medical knowledge graph to give partial credit for related diagnoses. Across eight benchmarks, the full RareDx-27B system achieved 40.76% macro Hit@10.
 
 **[Terminal-Bench-Science](https://github.com/harbor-framework/terminal-bench-science/pulls?q=author%3Ayuchenwang3)** · Task author<br>
 I designed scientific tasks with reference solutions and automated graders that test agents on held-out data, including [Kepler light curves](https://github.com/harbor-framework/terminal-bench-science/pull/2843) and [GNSS station velocities](https://github.com/harbor-framework/terminal-bench-science/pull/2864).
 
-**[OneReel](https://arxiv.org/abs/2611.10594)** · Co-first author<br>
+**[OneReel](https://arxiv.org/abs/2611.10594)** · UIUC · 2026<br>
+Wei Zhang, **Yuchen Wang**, Tianrui Feng, Hongrui Wu, Chenfeng Xu, Fan Lai<br>
 Sharing a few representative frames across scenes sped up video generation by 1.7–4.9× over dense attention across four models, without retraining.
 
 <details>

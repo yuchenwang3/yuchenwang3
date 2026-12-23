@@ -25,6 +25,14 @@ class ProfileLayoutTest(unittest.TestCase):
         self.assertIn("https://arxiv.org/abs/2609.35549", top)
         self.assertLess(top.index("[CUAnything]"), top.index("[Occamy-1.0]"))
 
+    def test_paper_bylines(self):
+        research = render_readme(self.prs).split("### Selected research")[1].split("<details>")[0]
+        self.assertEqual(research.count("**Yuchen Wang**"), 3)
+        self.assertIn("**Yuchen Wang**, Xiaoying Xing", research)
+        self.assertIn("Bo Zhang, **Yuchen Wang**, Dongbai Li", research)
+        self.assertIn("Wei Zhang, **Yuchen Wang**, Tianrui Feng", research)
+        self.assertNotIn("first author", research.lower())
+
     def test_pending_highlight_is_only_listed_under_review(self):
         pr = next(p for p in self.prs if (p["repo"], p["number"]) == HIGHLIGHTS[0])
         block = contribution_section([dict(pr, state="open")])

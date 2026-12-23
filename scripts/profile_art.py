@@ -116,9 +116,9 @@ def research(name, dark=False, compact=False):
         b += f'<path d="M164 218L164 228L388 228L388 237" stroke="{a}" stroke-width="1.5" fill="none"/>'
         b += line(30,327,570,327,c["line"])
         b += text(30,368,"1.7–5.5×",29,a,650)
-        b += text(200,367,"Co-first author · reported speedup",18,muted)
+        b += text(200,367,"Reported speedup",18,muted)
         b += text(560,367,"↗",25,a)
-        return svg(w,h,"CineFlow","Co-first author. Schematic of parallel video scenes with dependencies; reported 1.7–5.5x speedup.",b)
+        return svg(w,h,"CineFlow","Parallel video scenes with dependencies and a reported 1.7–5.5x speedup.",b)
     b += text(30,66,"Dynamic Prefill",39,ink,500,SERIF)
     b += text(31,99,"Better packing. Less waiting.",21,muted)
     b += text(30,141,"ARRIVING PROMPTS",13,muted,500,MONO)
