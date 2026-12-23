@@ -29,8 +29,10 @@ class ProfileLayoutTest(unittest.TestCase):
         research = render_readme(self.prs).split("### Selected research")[1].split("<details>")[0]
         self.assertEqual(research.count("**Yuchen Wang**"), 3)
         self.assertIn("**Yuchen Wang**, Xiaoying Xing", research)
-        self.assertIn("Bo Zhang, **Yuchen Wang**, Dongbai Li", research)
-        self.assertIn("Wei Zhang, **Yuchen Wang**, Tianrui Feng", research)
+        self.assertIn("Bo Zhang<sup>&#42;</sup>, **Yuchen Wang**<sup>&#42;</sup>, Dongbai Li", research)
+        self.assertIn("Wei Zhang<sup>&#42;</sup>, **Yuchen Wang**<sup>&#42;</sup>, Tianrui Feng", research)
+        self.assertEqual(research.count("<sup>&#42;</sup>"), 4)
+        self.assertEqual(research.count("&#42; Equal contribution"), 1)
         self.assertNotIn("first author", research.lower())
 
     def test_pending_highlight_is_only_listed_under_review(self):
