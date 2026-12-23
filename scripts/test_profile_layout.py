@@ -16,6 +16,21 @@ class ProfileLayoutTest(unittest.TestCase):
     def test_deterministic_readme(self):
         self.assertEqual((ROOT / "README.md").read_text(), render_readme(self.prs))
 
+    def test_research_links_and_focus(self):
+        top = render_readme(self.prs).split("<!-- PR-PREVIEWS:START -->")[0]
+        self.assertIn("Kimi (Moonshot AI)", top)
+        self.assertIn("computer-use agents", top)
+        self.assertIn("ICLR 2027", top)
+        self.assertIn("https://openreview.net/forum?id=Y1xa7cmhcF", top)
+        self.assertIn("https://arxiv.org/abs/2609.35549", top)
+        self.assertLess(top.index("[CUAnything]"), top.index("[Occamy-1.0]"))
+
+    def test_pending_highlight_is_only_listed_under_review(self):
+        pr = next(p for p in self.prs if (p["repo"], p["number"]) == HIGHLIGHTS[0])
+        block = contribution_section([dict(pr, state="open")])
+        self.assertEqual(block.count(pr["url"]), 1)
+        self.assertNotIn(pr["url"], block.split("<details>", 1)[0])
+
     def test_every_visible_pr_listed_once(self):
         block = contribution_section(self.prs)
         for p in self.visible:

@@ -1,131 +1,53 @@
-"""Plain-markdown profile README."""
-from html import escape
-from urllib.parse import quote
-
+"""Render the GitHub profile from the public PR snapshot."""
 from profile_art import PR_DESIGN
 from render_contacts import CONTACTS
 
-# Hugging Face downloadsAllTime for all 12 official quantized Occamy repos.
-# Source: /api/models?author=Accio-Lab&expand[]=downloadsAllTime (2026-11-05).
-QUANTIZED_DOWNLOADS = {  # kept for reference
-    "GGUF": 1176549, "APEX-GGUF": 5118, "FP8": 688, "NVFP4": 4770,
-    "MLX-3bit": 833, "MLX-4bit": 1089, "MLX-5bit": 294,
-    "MLX-6bit": 511, "MLX-8bit": 157, "MLX-mxfp4": 327,
-    "MLX-mxfp8": 73, "MLX-nvfp4": 355,
-}
-
-
-def occamy_downloads_note():
-    return "1.5M+ downloads on Hugging Face, counting official and community quantizations"
-
-
-TYPING_LINES = [
-    "Post-training for tool-using agents",
-    "SFT · RL · environments · graders",
-    "Core contributor to Occamy-1.0",
-    "16 merged PRs upstream and counting",
-]
-
-
-def typing_header():
-    from urllib.parse import quote
-    lines = ";".join(TYPING_LINES)
-    url = ("https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=20&duration=3200&pause=900"
-           "&color=2F81F7&center=false&vCenter=true&width=520&height=36&lines=" + quote(lines, safe=";"))
-    return f'<a href="https://yuchenwang3.github.io/"><img src="{url}" alt="{escape(" / ".join(TYPING_LINES))}"></a>'
-
-
-BADGES = [
-    ("Website", "https://yuchenwang3.github.io/", "24292F", "site-icon"),
-    ("CV", "https://yuchenwang3.github.io/CV.pdf", "455A64", "readthedocs"),
-    ("Scholar", "https://scholar.google.com/citations?user=NharhG8AAAAJ", "4285F4", "googlescholar"),
-    ("LinkedIn", "https://www.linkedin.com/in/yuchen3", "0A66C2", "linkedin"),
-    ("Email", "mailto:yuchenwang0303@gmail.com", "D14836", "gmail"),
-    ("WeChat", "https://raw.githubusercontent.com/yuchenwang3/yuchenwang3/main/assets/wechat-qr.jpg", "07C160", "wechat"),
-]
-
-# Tool badges: each project's official logo in its original colours on a light
-# tint of its brand colour. Single-colour marks come from Simple Icons;
-# multi-colour logos are pre-rendered local badges (see render_local_badges.py).
-STACK = [
-    # (label, logo, background, logo colour)
-    ("PyTorch", "pytorch", "FDE6E1", "EE4C2C"),
-    ("CUDA", "nvidia", "ECF5DB", "76B900"),
-    ("Megatron--LM", "nvidia", "ECF5DB", "76B900"),
-    ("Ray", "ray", "DCEFFD", "028CF0"),
-    ("vLLM", "local:assets/badges/vllm.svg", "E2F2FF", None),
-    ("SGLang", "local:assets/badges/sglang.svg", "FBE5D9", None),
-    ("Hugging Face", "local:assets/badges/hugging-face.svg", "FFF4C7", None),
-    ("Python", "local:assets/badges/python.svg", "E3ECF3", None),
-]
-
-
-def data_uri(rel_path, mime):
-    import base64
-    from pathlib import Path
-    raw = (Path(__file__).resolve().parents[1] / rel_path).read_bytes()
-    return f"data:{mime};base64," + base64.b64encode(raw).decode()
-
-
-def site_icon_data_uri():
-    return data_uri("assets/site-icon.svg", "image/svg+xml")
-
-
-def badge(label, color, logo, url=None, logo_color=None):
-    if logo.startswith("local:"):  # a pre-rendered badge stored in this repo
-        img = f'<img src="./{logo[6:]}" alt="{escape(label.replace("--", "-"))}">'
-        return f'<a href="{escape(url, quote=True)}">{img}</a>' if url else img
-    if logo == "site-icon":  # the website's own favicon
-        logo_part = "&amp;logo=" + quote(site_icon_data_uri(), safe="")
-    elif logo.startswith("file:"):  # an official logo stored in this repo
-        logo_part = "&amp;logo=" + quote(data_uri(logo[5:], "image/png"), safe="")
-    else:
-        logo_color = logo_color or ("black" if color == "FFD21E" else "white")
-        logo_part = f"&amp;logo={logo}&amp;logoColor={logo_color}"
-    img = (f'<img src="https://img.shields.io/badge/{quote(label, safe="-")}-{color}?style=flat-square'
-           f'{logo_part}" alt="{escape(label.replace("--", "-"))}">')
-    return f'<a href="{escape(url, quote=True)}">{img}</a>' if url else img
-
 
 def intro_section():
-    links = "\n".join(badge(label, color, logo, url) for label, url, color, logo in BADGES)
-    stack = "\n".join(badge(label, bg, logo, logo_color=lc) for label, logo, bg, lc in STACK)
+    # Keep the name artwork and make all links readable with images disabled.
+    links = dict(CONTACTS, cv=("CV", "https://yuchenwang3.github.io/CV.pdf"))
+    order = ("website", "cv", "scholar", "linkedin", "email", "wechat")
+    nav = " · ".join(f"[{links[k][0].split(' · ')[0]}]({links[k][1]})" for k in order)
     return f'''<picture>
 <source media="(prefers-color-scheme: dark)" srcset="./assets/name-dark.svg">
-<img height="64" src="./assets/name-light.svg" alt="Yuchen (Ean) Wang">
+<img width="360" src="./assets/name-light.svg" alt="Yuchen (Ean) Wang">
 </picture>
 
-{typing_header()}
+I'm a Research Intern at **[Kimi (Moonshot AI)](https://github.com/MoonshotAI)**. I work on **post-training for computer-use agents** and build benchmarks to check whether they complete tasks in software.
 
-I'm a CS master's student at UIUC and a research intern on Alibaba's Accio team. I work on post-training for
-tool-using agents, and on the environments, graders and training infrastructure that go with it.
-Before UIUC I studied AI at Peking University (Zhi Class).
+I'm pursuing an MCS at [UIUC](https://siebelschool.illinois.edu/). Previously, I worked on Alibaba's Accio team and studied AI in the Zhi Class at [Peking University](https://english.pku.edu.cn/).
 
-<p>
-{links}
-</p>
-
-<p>
-{stack}
-</p>
+{nav}
 
 '''
 
 
 def research_section():
-    return '''### 🔬 Research
+    return '''### Selected research
 
-- **[Occamy-1.0](https://accio-lab.github.io/occamy/)** (core contributor). A 35B-A3B agent model for long-horizon tool use.
-  I worked on the post-training recipe, async RL infrastructure and task/grader generation.
-  AutomationBench strict pass rate went from 7.5% to 27.6% over the base model; ''' + occamy_downloads_note() + '''.
-  [report](https://arxiv.org/abs/2609.11977) · [model](https://huggingface.co/Accio-Lab/Occamy-1.0) · [code](https://github.com/Accio-Lab/occamy)
-- **[CUAnything](https://arxiv.org/abs/2612.02927)** (first author). Turns API-based workflow benchmarks into GUI environments
-  for computer-use agents. On the same 600 AutomationBench tasks, DeepSeek V4.1 Flash solves 56% through the API and 9% through the GUI.
-- **[RareDx](https://arxiv.org/abs/2609.35549)** (co-first author). Graph-grounded RL for rare-disease diagnosis.
-- **[OneReel](https://arxiv.org/abs/2611.10594)** (co-first author). Multi-scene video generation with full attention inside each scene and a small shared memory across scenes. Without retraining: 1.7–4.9× faster than dense attention and 1.2–2.2× faster than sparse-attention methods across four video models, with text-following accuracy up 34–37 points.
-- Smaller projects: [adaptive prompt packing](https://yuchenwang3.github.io/assets/pdf/projects/dynamic-prefill-online-packing-report.pdf),
-  [GPT-2 CUDA kernels](https://yuchenwang3.github.io/assets/pdf/projects/gpt2-processing-unit-report.pdf),
-  [RL for legal reasoning](https://yuchenwang3.github.io/assets/pdf/projects/legal-reasoning-thesis.pdf) (undergrad thesis).
+**[CUAnything](https://arxiv.org/abs/2612.02927)** · First author<br>
+We turned API workflows into graphical interfaces while keeping the original graders. On the same 600 AutomationBench tasks, DeepSeek V4.1 Flash completed **56.17% via API** and **9.17% via GUI**.
+
+**[Occamy-1.0](https://accio-lab.github.io/occamy/)** · Core contributor at Alibaba · [Report](https://arxiv.org/abs/2609.11977) · [Model](https://huggingface.co/Accio-Lab/Occamy-1.0) · [Code](https://github.com/Accio-Lab/occamy)<br>
+I built task generators, state-based graders, and asynchronous RL infrastructure for long-horizon tool use. Our 35B-A3B model raised the AutomationBench strict pass rate from 7.5% to 27.6% over its base model.
+
+**[RareDx](https://openreview.net/forum?id=Y1xa7cmhcF)** · **ICLR 2027** · Co-first author · [arXiv](https://arxiv.org/abs/2609.35549)<br>
+We used a medical knowledge graph to give partial credit for related diagnoses. Across eight benchmarks, the full RareDx-27B system achieved 40.76% macro Hit@10.
+
+**[Terminal-Bench-Science](https://github.com/harbor-framework/terminal-bench-science/pulls?q=author%3Ayuchenwang3)** · Task author<br>
+I designed scientific tasks with reference solutions and automated graders that test agents on held-out data, including [Kepler light curves](https://github.com/harbor-framework/terminal-bench-science/pull/2843) and [GNSS station velocities](https://github.com/harbor-framework/terminal-bench-science/pull/2864).
+
+**[OneReel](https://arxiv.org/abs/2611.10594)** · Co-first author<br>
+Sharing a few representative frames across scenes sped up video generation by 1.7–4.9× over dense attention across four models, without retraining.
+
+<details>
+<summary>Course projects and undergraduate thesis</summary>
+
+- [Adaptive prompt packing](https://yuchenwang3.github.io/assets/pdf/projects/dynamic-prefill-online-packing-report.pdf)
+- [GPT-2 CUDA kernels](https://yuchenwang3.github.io/assets/pdf/projects/gpt2-processing-unit-report.pdf)
+- [Reinforcement learning for legal reasoning](https://yuchenwang3.github.io/assets/pdf/projects/legal-reasoning-thesis.pdf)
+
+</details>
 
 '''
 
@@ -207,22 +129,20 @@ PR_LABELS = {
 
 # Shorter, plainer wording for the PRs shown up front.
 PLAIN_NOTES = {
-    ("vllm-project/vllm", 54699): "convert BF16 MoE weights in place, halving peak memory while loading (7.88 → 3.94 GiB)",
-    ("flashinfer-ai/flashinfer", 4984): "FP8 KV prefill was silently dropping the K/V scales; put them back",
-    ("NVIDIA/Megatron-LM", 7864): "keep Adam's step counter when restoring a distributed checkpoint",
-    ("NVIDIA-NeMo/RL", 4193): "eval prompts were rendered piecemeal (duplicate system/start tokens); render the whole conversation once",
-    ("huggingface/datasets", 8670): "keep source shards through a streaming shuffle so DataLoader workers can still split the work (4 workers over 19 shards)",
-    ("modelscope/mcore-bridge", 211): "score packed QSA per document instead of across the whole pack (2.7× faster selector)",
+    ("vllm-project/vllm", 54699): "Halved peak memory for BF16 MoE weight conversion in a TP2 benchmark (7.88 → 3.94 GiB).",
+    ("flashinfer-ai/flashinfer", 4984): "Restored the missing K/V calibration scales in FP8 prefill.",
+    ("NVIDIA/Megatron-LM", 7864): "Preserved Adam's step counters when restoring distributed checkpoints.",
+    ("NVIDIA-NeMo/RL", 4193): "Rendered each evaluation conversation once to prevent duplicate system messages and start tokens.",
+    ("huggingface/datasets", 8670): "Preserved shard boundaries during streaming shuffle so DataLoader workers can divide the work.",
+    ("modelscope/mcore-bridge", 211): "Scored packed QSA per document for a 2.7× speedup in an 8K selector benchmark.",
 }
 
 # A short front-page selection; each also appears in the complete disclosure.
 HIGHLIGHTS = [
-    ("vllm-project/vllm", 54699),
-    ("flashinfer-ai/flashinfer", 4984),
-    ("NVIDIA/Megatron-LM", 7864),
     ("NVIDIA-NeMo/RL", 4193),
+    ("vllm-project/vllm", 54699),
+    ("NVIDIA/Megatron-LM", 7864),
     ("huggingface/datasets", 8670),
-    ("modelscope/mcore-bridge", 211),
 ]
 
 
@@ -237,7 +157,7 @@ def contribution_line(p, names):
     elif p.get("role") == "adopted_solution":
         credit = f' ([my fix was adopted by the PR author]({p["credit_url"]}))'
     label = PLAIN_NOTES.get(key, label)
-    return f'- [{names[p["repo"]]} #{p["number"]}]({p["url"]}): {label}{credit}'
+    return f'- [{names[p["repo"]]} #{p["number"]}]({p["url"]}) · {label}{credit}'
 
 
 def contribution_section(prs):
@@ -249,11 +169,11 @@ def contribution_section(prs):
     pending = [p for p in visible if p["state"] == "open"]
     merged_count = sum(p.get("role") != "adopted_solution" for p in merged)
     projects = len({p["repo"] for p in merged if p.get("role") != "adopted_solution"})
-    by_key = {(p["repo"], p["number"]): p for p in visible}
+    by_key = {(p["repo"], p["number"]): p for p in merged}
     picks = [by_key[k] for k in HIGHLIGHTS if k in by_key]
     rest = sorted((p for p in merged if p not in picks), key=lambda p: (order[p["repo"]], p["number"]))
     pending.sort(key=lambda p: (order[p["repo"]], p["number"]))
-    out = [f"\n\n{merged_count} merged PRs across {projects} projects so far. A few I'd point to:\n"]
+    out = [f"\n\n{merged_count} merged PRs across {projects} projects.\n"]
     out += [contribution_line(p, names) for p in picks]
     if rest:
         out.append("\n<details>\n<summary>Other merged PRs</summary>\n")
@@ -269,9 +189,9 @@ def contribution_section(prs):
 
 def render_readme(prs):
     return (intro_section() + research_section()
-            + "### 🛠️ Open source\n\n<!-- PR-PREVIEWS:START -->"
+            + "### Open source\n\n<!-- PR-PREVIEWS:START -->"
             + contribution_section(prs) + "<!-- PR-PREVIEWS:END -->\n"
-            + "\nAlso: reviewer for [WSDM 2027](https://www.wsdm-conference.org/2027/).\n"
+            + "\nReviewer for [WSDM 2027](https://www.wsdm-conference.org/2027/).\n"
             + activity_section())
 
 
@@ -283,7 +203,7 @@ def activity_section():
 </picture></a>''' for kind, alt in [("activity", "Contribution activity over 26 weeks"),
                                  ("languages", "Languages in my public repositories")])
     return f'''
-### 📈 Activity
+### Activity
 
 <p>
 {widgets}
