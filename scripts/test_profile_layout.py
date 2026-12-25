@@ -23,6 +23,9 @@ class ProfileLayoutTest(unittest.TestCase):
         self.assertIn("ICLR 2027", top)
         self.assertIn("https://openreview.net/forum?id=Y1xa7cmhcF", top)
         self.assertIn("https://arxiv.org/abs/2609.35549", top)
+        self.assertIn("https://arxiv.org/abs/2612.02927", top)
+        self.assertIn("https://yuchenwang3.github.io/projects/cuanything/", top)
+        self.assertIn("https://github.com/yuchenwang3/yuchenwang3.github.io/tree/main/projects/cuanything", top)
         self.assertLess(top.index("[CUAnything]"), top.index("[Occamy-1.0]"))
 
     def test_paper_bylines(self):

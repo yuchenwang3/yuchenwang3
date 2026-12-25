@@ -25,8 +25,9 @@ I'm pursuing an MCS at [UIUC](https://siebelschool.illinois.edu/). Previously, I
 def research_section():
     return '''### Selected research
 
-**[CUAnything](https://arxiv.org/abs/2612.02927)** · Alibaba · 2026<br>
-**Yuchen Wang**, Xiaoying Xing, Tianyu Liu, Kunyu Shi<br>
+**[CUAnything](https://yuchenwang3.github.io/projects/cuanything/)** · Turning Programmatic Workflows into Computer-Use Environments<br>
+**Yuchen Wang**, Xiaoying Xing, Tianyu Liu, Kunyu Shi · Alibaba · 2026<br>
+[arXiv:2612.02927](https://arxiv.org/abs/2612.02927) · [Project](https://yuchenwang3.github.io/projects/cuanything/) · [Results on GitHub](https://github.com/yuchenwang3/yuchenwang3.github.io/tree/main/projects/cuanything)<br>
 We turned API workflows into graphical interfaces while keeping the original graders. On the same 600 AutomationBench tasks, DeepSeek V4.1 Flash completed **56.17% via API** and **9.17% via GUI**.
 
 **[Occamy-1.0](https://accio-lab.github.io/occamy/)** · Core contributor at Alibaba · [Report](https://arxiv.org/abs/2609.11977) · [Model](https://huggingface.co/Accio-Lab/Occamy-1.0) · [Code](https://github.com/Accio-Lab/occamy)<br>
