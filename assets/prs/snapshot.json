@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "pull_requests": [
     {
       "repo": "harbor-framework/terminal-bench-science",
@@ -9,7 +9,7 @@
       "additions": 9454,
       "deletions": 0,
       "files": 160,
-      "updated": "2026-12-30T20:30:16Z",
+      "updated": "2026-12-31T11:05:58Z",
       "head": "18201437385ad2f78be23e6ed2fa3e914c6e3a13",
       "role": "author",
       "credit_url": null,
@@ -62,11 +62,11 @@
       "number": 2866,
       "title": "[TASK: Neuroscience] Laminar analysis of human prefrontal cortex from Visium spatial transcriptomics and H&E",
       "url": "https://github.com/harbor-framework/terminal-bench-science/pull/2866",
-      "additions": 238030,
+      "additions": 238329,
       "deletions": 0,
       "files": 149,
-      "updated": "2026-12-30T19:42:42Z",
-      "head": "e392962146191d587398c8f463da5ff52490c643",
+      "updated": "2026-12-31T08:09:18Z",
+      "head": "79b1c0bd521ca02892d61dee7ca7ec12a32d8c9e",
       "role": "author",
       "credit_url": null,
       "state": "open"
